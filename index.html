@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
+<html lang="fr"><head>
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LOUIS // CORE</title>
 <meta name="theme-color" content="#050b1f"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -407,10 +408,10 @@ $("cb").onclick=async()=>{const t=$("cs2").value.trim();if(!t)return toast("Choi
  sysw("[ RÉCOMPENSE DÉBLOQUÉE ]","Cours : "+t+"\n\nTon cours est dans la Bibliothèque. Louis va te le lire.","[ OUVRIR ]",()=>{document.querySelector('nav button[data-t="4"]').click();$("cr").scrollIntoView({behavior:"smooth"})});say("Cours débloqué : "+t+". "+x.replace(/\*\*/g,"").slice(0,500))};
 $("cr").onclick=e=>{const b=e.target.closest("[data-r]");if(b)say(S.cr[b.dataset.r].x.replace(/\*\*/g,"").slice(0,900))};
 async function call(sys,turns){if(S.ui&&S.ui.lang==="en")sys=(sys||"")+" IMPORTANT: always answer in English.";if(S.pv==="gemma"||(S.gf&&GEM&&!(S.px&&S.ac&&navigator.onLine)))return gcall(sys,turns);
- if(S.pv==="deepseek"){const d=S.px.includes("api.deepseek.com"),h={"Content-Type":"application/json"};if(d)h.Authorization="Bearer "+S.ac;else h["x-access-code"]=S.ac;
+ if(S.pv==="deepseek"){const d=S.px.includes("api.deepseek.com"),h={"Content-Type":"application/json"};if(d)h.Authorization="Bearer "+S.ac;else{h["x-access-code"]=S.ac;if(window.TOK)h["x-louis-token"]=TOK}
   const msgs=(sys?[{role:"system",content:sys}]:[]).concat(turns.map(t=>({role:t.role==="model"?"assistant":"user",content:t.text})));
   const r=await fetch(S.px,{method:"POST",headers:h,body:JSON.stringify({model:"deepseek-chat",messages:msgs,stream:false})});if(!r.ok)throw new Error(r.status);const j=await r.json(),x=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!x)throw new Error("vide");return x}
- const r=await fetch(S.px,{method:"POST",headers:{"Content-Type":"application/json","x-access-code":S.ac},body:JSON.stringify({systemInstruction:sys?{parts:[{text:sys}]}:undefined,contents:turns.map(t=>({role:t.role,parts:[{text:t.text}]})),code:S.ac,prompt:turns[turns.length-1].text})});
+ const r=await fetch(S.px,{method:"POST",headers:Object.assign({"Content-Type":"application/json","x-access-code":S.ac},window.TOK?{"x-louis-token":TOK}:{}),body:JSON.stringify({systemInstruction:sys?{parts:[{text:sys}]}:undefined,contents:turns.map(t=>({role:t.role,parts:[{text:t.text}]})),code:S.ac,prompt:turns[turns.length-1].text})});
  if(!r.ok)throw new Error(r.status);const j=await r.json(),x=j.candidates?.[0]?.content?.parts?.map(p=>p.text).join("")||j.text||j.reply||j.response;if(!x)throw new Error("vide");return x}
 S.pv=S.pv||"gemini";S.sl=S.sl||{gemini:{px:S.px,ac:S.ac},deepseek:{px:"",ac:""}};
 function ld(){$("px").value=S.sl[S.pv].px;$("ac").value=S.sl[S.pv].ac;$("px").placeholder=S.pv==="deepseek"?"URL du Worker DeepSeek (ou https://api.deepseek.com/chat/completions)":"URL du proxy Gemini"}
@@ -763,7 +764,7 @@ window.onboard=()=>{if(!ME||$("ob"))return;OB["Autre"]=OB["Autre"]||[["Ma tâche
 /* Accès temporaires */
 const DUR=[[0,"∞ Illimité"],[12e4,"2 min (test)"],[36e5,"1 heure"],[864e5,"24 heures"],[6048e5,"7 jours"],[2592e6,"30 jours"]];let WARN=0;
 const _enter=enter;enter=function(u){if(u.role!=="admin"&&u.exp&&Date.now()>=u.exp){try{sessionStorage.removeItem("louis_ses")}catch(x){}if(!$("lg"))lg();const e=$("le");if(e)e.textContent="Accès expiré le "+new Date(u.exp).toLocaleString((window.LGL?LGL():"fr-FR"))+". Demande une prolongation à l’administrateur.";alog("Accès expiré refusé : "+u.name);return}
- _enter(u);setTimeout(()=>{badge();mkSet();fixAll();launchLock();if(ME&&ME.role==="admin")mkBio($("s3"));if(ME&&ME.role!=="admin"&&obN())onboard()},300)};
+ _enter(u);setTimeout(()=>{badge();mkSet();applyMode();fixAll();launchLock();if(ME&&ME.role==="admin")mkBio($("s3"));if(ME&&ME.role!=="admin"&&obN())onboard()},300)};
 function badge(){let b=$("ab");if(!ME||ME.role==="admin"||!ME.exp){if(b)b.remove();return}const r=ME.exp-Date.now();
  if(r<=0){ME=null;try{sessionStorage.removeItem("louis_ses")}catch(e){}if(typeof gStop==="function")gStop();if(b)b.remove();lg();const e=$("le");if(e)e.textContent="Ton accès temporaire a expiré.";return}
  if(!b){b=document.createElement("div");b.id="ab";b.className="ab";document.body.appendChild(b)}b.textContent="⏳ Accès : "+fmt(r);if(r<6e5&&!WARN){WARN=1;toast("⏳ Ton accès expire dans moins de 10 min")}}
@@ -776,7 +777,7 @@ function acc(){if(!ME||ME.role!=="admin")return;const a=$("ad");if(!a)return;con
 function pushAcc(u){if(!S.px||!AU.cfg.tok)return;fetch(S.px+"/access",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+AU.cfg.tok},body:JSON.stringify({id:u.id,exp:u.exp||0})}).catch(()=>{})}
 async function syncSrv(){AU.cfg.tok=(($("stk")||{}).value||"").trim();asv();if(!S.px)return toast("Serveur non configuré");
  try{const r=await fetch(S.px+"/suggestions",{headers:{Authorization:"Bearer "+AU.cfg.tok}});if(r.status===401)return toast("Jeton refusé");const l=await r.json();AU.sug=AU.sug||[];let n=0;l.forEach(x=>{if(!AU.sug.some(y=>y.id===x.id)){AU.sug.push(x);n++}});AU.sug.sort((a,b)=>b.t-a.t);AU.sug=AU.sug.slice(0,100);asv();await pushUsers();acc();toast(n+" nouvelle(s) suggestion(s) · accès synchronisés")}catch(e){toast("Serveur injoignable")}}
-async function pushUsers(){if(!S.px||!AU.cfg.tok)return false;const us=AU.users.filter(x=>x.role!=="admin"&&x.hash).map(x=>({id:x.id,name:x.name,salt:x.salt,hash:x.hash,exp:x.exp||0,pwt:x.pwt||0}));try{const r=await fetch(S.px+"/auth/sync",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+AU.cfg.tok},body:JSON.stringify({users:us,del:AU.del||[]})});if(r.ok){AU.del=[];AU.users.forEach(x=>{if(x.role!=="admin"&&x.hash)x.srv=1});asv()}return r.ok}catch(e){return false}}
+async function pushUsers(){if(!S.px||!AU.cfg.tok)return false;const us=AU.users.filter(x=>x.role!=="admin"&&x.hash).map(x=>({id:x.id,name:x.name,salt:x.salt,hash:x.hash,exp:x.exp||0,pwt:x.pwt||0,mode:x.mode||""}));try{const r=await fetch(S.px+"/auth/sync",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+AU.cfg.tok},body:JSON.stringify({users:us,del:AU.del||[]})});if(r.ok){AU.del=[];AU.users.forEach(x=>{if(x.role!=="admin"&&x.hash)x.srv=1});asv()}return r.ok}catch(e){return false}}
 window.autoPush=(()=>{let t;return()=>{clearTimeout(t);t=setTimeout(pushUsers,800)}})();
 window.vfy=async function(u,p){const h=await hsh(p,u.salt);if(!u.srv)return h===u.hash;const el=$("le");
  try{const r=await fetch(S.px+"/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:u.id,hash:h}),signal:AbortSignal.timeout(6000)}),j=await r.json();if(j.expired){u.exp=j.exp;return true}if(!r.ok||!j.token){if(r.status===429){window._vErr=1;if(el)el.textContent="Trop d’essais : réessaie dans 5 min"}return false}u.exp=j.exp||0;window.TOK=j.token;try{sessionStorage.setItem("louis_tok",j.token)}catch(x){}return true}catch(e){window._vErr=1;if(el)el.textContent="Serveur injoignable : connexion impossible";return false}};
@@ -785,7 +786,7 @@ window.fu=async function(n){n=(n||"").trim();const k=n.toLowerCase(),u=AU.users.
  try{const j=await(await fetch(S.px+"/auth/salt",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n}),signal:AbortSignal.timeout(5000)})).json();return j.salt?{id:"",name:n,role:"joueur",salt:j.salt,srv:1,_new:1,hash:""}:dm}catch(e){return dm}};
 const reg=u=>{if(u._new){delete u._new;if(!AU.users.some(x=>x.id===u.id))AU.users.push(u);asv()}return true};
 window.vfy=async function(u,p){const h=await hsh(p,u.salt);if(!u.srv)return h===u.hash;const el=$("le");
- try{const r=await fetch(S.px+"/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:u.name,hash:h}),signal:AbortSignal.timeout(6000)}),j=await r.json();if(j.expired){u.exp=j.exp;return true}if(!r.ok||!j.token){if(r.status===429){window._vErr=1;if(el)el.textContent="Trop d’essais : réessaie dans 5 min"}return false}u.exp=j.exp||0;u.id=j.id;window.TOK=j.token;try{sessionStorage.setItem("louis_tok",j.token)}catch(x){}return reg(u)}catch(e){window._vErr=1;if(el)el.textContent="Serveur injoignable : connexion impossible";return false}};
+ try{const r=await fetch(S.px+"/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:u.name,hash:h}),signal:AbortSignal.timeout(6000)}),j=await r.json();if(j.expired){u.exp=j.exp;return true}if(!r.ok||!j.token){if(r.status===429){window._vErr=1;if(el)el.textContent="Trop d’essais : réessaie dans 5 min"}return false}u.exp=j.exp||0;u.id=j.id;if(j.mode)u.mode=j.mode;window.TOK=j.token;try{sessionStorage.setItem("louis_tok",j.token)}catch(x){}return reg(u)}catch(e){window._vErr=1;if(el)el.textContent="Serveur injoignable : connexion impossible";return false}};
 window.pullUsers=async function(){};
 async function pullSug(){if(!S.px||!AU.cfg.tok||!ME||ME.role!=="admin")return;try{const r=await fetch(S.px+"/suggestions",{headers:{Authorization:"Bearer "+AU.cfg.tok},signal:AbortSignal.timeout(6000)});if(!r.ok)return;const l=await r.json();if(!Array.isArray(l))return;AU.sug=AU.sug||[];let n=0;l.forEach(x=>{if(!AU.sug.some(y=>y.id===x.id)){AU.sug.push(x);n++}});if(n){AU.sug.sort((a,b)=>b.t-a.t);AU.sug=AU.sug.slice(0,100);asv();acc();snd("quest");try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}toast("💡 "+n+" nouvelle(s) suggestion(s)")}}catch(e){}}
 setInterval(()=>{if(!document.hidden)pullSug()},60000);setTimeout(pullSug,4000);
@@ -833,7 +834,7 @@ window.manual=()=>{if($("man"))return;const d=document.createElement("div");d.id
 function mkSet(){const s=$("s6");if(!ME||ME.role==="admin"||!s||s.dataset.ok)return;s.dataset.ok=1;["nadm","s5"].forEach(i=>{const e=$(i);if(e)e.remove()});
  const P=(t,h)=>`<div class="p"><h2>${t}</h2>${h}</div>`;
  s.innerHTML=P("MOT DE PASSE",`<input id="op" type="password" placeholder="Mot de passe actuel" autocomplete="current-password"><input id="np" type="password" placeholder="Nouveau mot de passe (6 min.)" autocomplete="new-password" style="margin-top:6px"><button class="bt" id="pc">Changer le mot de passe</button><div class="q" id="pm" style="min-height:14px"></div>`)+P("AUTORISATIONS",`<div id="ps"></div><div class="row" style="margin-top:8px"><button id="pcam">📷 Caméra</button><button id="pmic">🎤 Micro</button></div>`)+P("COULEURS",`<div id="pth"></div>`)+P("EFFETS SONORES",`<div id="pfx"></div><button class="bt" id="ptx">🔊 Tester les effets</button>`)+P("VOIX DE L’ASSISTANT",`<div id="pvo"></div>`)+P("CONFIGURATION",`<button class="bt" id="pob">🔁 Refaire mon onboarding</button>`)+P("MANUEL",`<button class="bt" id="pman">📖 Ouvrir le manuel</button>`)+`<div class="q">${esc(ME.name)} · compte joueur</div>`;
- $("pth").appendChild($("th"));$("pfx").appendChild($("sfc").parentElement);[$("ns").previousElementSibling,$("ns"),$("ns2").previousElementSibling,$("ns2")].forEach(e=>$("pfx").appendChild(e));
+ $("pth").appendChild($("th"));$("pfx").appendChild($("sfc").parentElement);[$("ns").previousElementSibling,$("ns"),$("ns2").previousElementSibling,$("ns2"),$("pkc"),$("pk")].forEach(e=>$("pfx").appendChild(e));
  [$("pwc").parentElement,$("rmc").parentElement,$("nt"),$("cs")].forEach(e=>$("ps").appendChild(e));
  const h=[...document.querySelectorAll("#s3 h2")].find(x=>x.textContent==="RÉGLAGES IA");if(h)h.textContent="VOIX DE LOUIS";
  const perm=async(c,n)=>{try{const m=await navigator.mediaDevices.getUserMedia(c);m.getTracks().forEach(t=>t.stop());toast(n+" autorisée ✓")}catch(e){toast(n+" refusée : active-la dans les réglages du navigateur")}};
@@ -894,7 +895,44 @@ document.addEventListener("click",e=>{const c=ME&&bioCfg();if(!c||!c.sens)return
  bioCheck(t.id==="nadm"?"Profil ADMIN":"Modification des attributs").then(ok=>{if(ok){BOK=Date.now();t.dataset.bok=1;t.click();delete t.dataset.bok}})},true);
 
 
-pullUsers();applyDM();draw();theme();if(ME){fixAll();launchLock();if(ME.role==="admin")mkBio($("s3"));if(ME.role!=="admin"){mkSet();badge();if(obN())onboard()}}
+/* v7 : modes Application / Assistant */
+window.mdOf=u=>(u&&u.mode)||(u&&u.role==="admin"?"app":"assistant");
+let LAND=0;
+window.applyMode=()=>{if(!ME)return;const m=mdOf(ME);document.body.classList.toggle("m-app",m==="app");document.body.classList.toggle("m-ast",m==="assistant");
+ const s1=$("s1");if(m==="app"&&s1&&s1.classList.contains("a")){const h=document.querySelector('nav [data-t="0"]');if(h)h.click()}
+ if(m==="assistant"&&!LAND){LAND=1;const l=document.querySelector('nav [data-t="1"]');if(l)l.click()}};
+function modeUI(){if(!ME||ME.role!=="admin")return;const a=$("acc");if(!a||$("acm"))return;
+ const rows=[{id:"__me",name:"Moi (administrateur)",mode:mdOf(ME)},...AU.users.filter(u=>u.role!=="admin").map(u=>({id:u.id,name:u.name,mode:mdOf(u)}))];
+ a.insertAdjacentHTML("beforeend",`<div id="acm"><h2 style="margin-top:12px">MODE D’UTILISATION</h2><div class="q" style="text-align:left">Application : le Système productif, sans Louis. Assistant : Louis devient l’assistant personnel du joueur.</div>${rows.map(r=>`<div class="m"><div><span>${esc(r.name)}</span></div><select data-md="${r.id}"><option value="assistant"${r.mode==="assistant"?" selected":""}>Assistant</option><option value="app"${r.mode==="app"?" selected":""}>Application</option></select></div>`).join("")}</div>`)}
+{const _acc=acc;acc=function(){_acc();modeUI()}}
+$("ad").addEventListener("change",e=>{const id=e.target.dataset.md;if(!id)return;const v=e.target.value;
+ if(id==="__me"){ME.mode=v;const u=AU.users.find(x=>x.id===ME.id);if(u)u.mode=v}else{const u=AU.users.find(x=>x.id===id);if(u)u.mode=v;if(window.autoPush)autoPush()}
+ asv();applyMode();snd("pop");toast(v==="app"?"Mode : Application":"Mode : Assistant")});
+
+/* v8 : pack sonore manga + sécurité */
+{const MG={slash:()=>{noise(.22,.38,9000,1200);tone(3200,.03,.5,"sine",.05);tone(4800,.03,.35,"sine",.03)},
+ shing:()=>{noise(.5,.26,1500,9000);tone(5200,.35,.7,"sine",.06);tone(7800,.38,.5,"sine",.03)},
+ power:()=>{tone(120,0,.9,"sawtooth",.1,1400);noise(.9,.2,200,7000);tone(60,.88,.6,"sine",.22,30)},
+ impact:()=>{tone(160,0,.25,"sine",.3,40);noise(.12,.35,2500,300)},
+ tension:()=>{tone(98,0,.9,"sawtooth",.13);tone(92.5,.55,1.4,"sawtooth",.13);noise(.2,.25,200,80)},
+ sparkle:()=>{for(let i=0;i<6;i++)tone(3000+i*420+(i*97%300),i*.07,.35,"sine",.06)},
+ hero:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.5,"triangle",.12));[523,659,784,1047].forEach(f=>tone(f,.5,1.2,"triangle",.08))},
+ heart:()=>{tone(60,0,.2,"sine",.3,40);tone(55,.22,.25,"sine",.25,35)}};
+ const NSX=[["katana","🗡️ Katana (manga)",MG.slash],["degaine","⚔️ Dégainer (manga)",MG.shing],["arise","🌑 Arise · extraction d’ombre",()=>SFX.arise()],["power","⚡ Power-up (manga)",MG.power],["impact","💥 Impact (manga)",MG.impact],["tension","🥁 Tension (manga)",MG.tension],["kira","✨ Éclat (manga)",MG.sparkle],["fanfare","🏆 Fanfare du héros",MG.hero]];
+ NSX.forEach(([k,l,f])=>{SFX["n_"+k]=f;if(Array.isArray(NSO))NSO.push([k,l])});
+ ["ns","ns2"].forEach(id=>{const s=$(id);if(!s)return;const v=s.value;NSX.forEach(([k,l])=>s.insertAdjacentHTML("beforeend",`<option value="${k}">${l}</option>`));s.value=v});
+ const CL={ok2:SFX.ok2,quest:SFX.quest,lv:SFX.lv,swipe:SFX.swipe,clear:SFX.clear,err:SFX.err,dead:SFX.dead,boss:SFX.boss};
+ const MP={ok2:()=>{MG.slash();setTimeout(MG.sparkle,120)},quest:()=>{MG.shing();setTimeout(()=>SFX.sys(),260)},lv:()=>{MG.power();setTimeout(()=>CL.lv&&CL.lv(),700)},swipe:()=>noise(.18,.3,8000,1500),clear:MG.hero,err:()=>{MG.tension();MG.impact()},dead:()=>{MG.tension();setTimeout(MG.impact,900)},boss:()=>{MG.tension();setTimeout(MG.heart,1200)}};
+ window.applyPack=()=>{const m=(S.pk||"manga")==="manga";Object.keys(MP).forEach(k=>{if(m)SFX[k]=MP[k];else if(CL[k])SFX[k]=CL[k]})};
+ $("ns2").insertAdjacentHTML("afterend",'<div class="q" id="pkc" style="text-align:left;margin-top:8px">🎼 Pack sonore</div><select id="pk" style="width:100%;margin-top:4px"><option value="manga">⚔️ Manga (Système, katana, ombres)</option><option value="classic">🔔 Classique</option></select>');
+ $("pk").value=S.pk||"manga";$("pk").onchange=()=>{S.pk=$("pk").value;sv();applyPack();snd("quest")};applyPack()}
+/* sécurité : jeton de session pour l’IA, jeton admin limité à la session */
+window.TOK=window.TOK||(()=>{try{return sessionStorage.getItem("louis_tok")||""}catch(e){return ""}})();
+{const c=(AU.cfg=AU.cfg||{});let v="";try{v=sessionStorage.getItem("louis_adm")||""}catch(e){}v=v||c.tok||"";delete c.tok;
+ Object.defineProperty(c,"tok",{get:()=>v,set:x=>{v=x||"";try{sessionStorage.setItem("louis_adm",v)}catch(e){}},enumerable:false,configurable:true});asv()}
+{const _am=applyMode;window.applyMode=function(){if(ME&&ME.role==="admin")window.TOK="";else if(window.TOK&&ME&&!S.ac){S.ac="session";if(S.sl&&S.sl[S.pv])S.sl[S.pv].ac="session"}return _am()}}
+
+pullUsers();applyDM();draw();theme();if(ME){applyMode();fixAll();launchLock();if(ME.role==="admin")mkBio($("s3"));if(ME.role!=="admin"){mkSet();badge();if(obN())onboard()}}
 })();
 </script>
 <style id="corcss">
@@ -2146,6 +2184,9 @@ ap();fr();tickD();setInterval(()=>{try{ensure();cls()}catch(e){}},2000);
 .z9qp h2::before,.z9qp h2::after{display:none!important}
 .z9qp .xp{flex:none}
 html[data-fx=l] .z9fr,html[data-fx=m] .z9fr{animation:none}html[data-fx=m] .z9fr{filter:none}
+/* v7 : modes */
+body.m-app nav button[data-t="1"],body.m-app #s1{display:none!important}
+body.m-ast nav button[data-t="1"]{order:-1}
 @media(prefers-reduced-motion:reduce){.z9fr{animation:none}}
 /* prononciation */
 #z10lx{margin-top:10px;border:1px solid color-mix(in srgb,var(--ln) 60%,transparent);border-radius:14px;padding:10px 12px}
@@ -2393,6 +2434,13 @@ let tm=new WeakMap(),obs=null,busy=0;
 try{if(!(S.ui&&S.ui.lang)){const dl=localStorage.getItem("louis_lang");if(dl==="en"||dl==="fr"){S.ui=S.ui||{};S.ui.lang=dl;S.ui.en=dl==="en"?1:0;sv()}}}catch(e){}
 const lang=()=>(S.ui&&S.ui.lang==="en")?"en":"fr";
 window.LGL=()=>lang()==="en"?"en-GB":"fr-FR";
+{const M={"MODE D’UTILISATION":"USAGE MODE","Application : le Système productif, sans Louis. Assistant : Louis devient l’assistant personnel du joueur.":"Application: the productive System, without Louis. Assistant: Louis becomes the player’s personal assistant.","Moi (administrateur)":"Me (administrator)","Assistant":"Assistant","Application":"Application","Mode : Application":"Mode: Application","Mode : Assistant":"Mode: Assistant","Biométrie de l’appareil enregistrée ✓":"Device biometrics registered ✓","Mode compatibilité : vérification par mot de passe (biométrie indisponible ici)":"Compatibility mode: password verification (biometrics unavailable here)","Biométrie disponible sur cet appareil. Touche « Enregistrer ».":"Biometrics available on this device. Tap “Register”.","Biométrie non disponible ici : le mode compatibilité utilisera ton mot de passe.":"Biometrics not available here: compatibility mode will use your password.","SYSTÈME SÉCURISÉ":"SECURE SYSTEM","SCANNER BIOMÉTRIQUE EN COURS…":"BIOMETRIC SCAN IN PROGRESS…","IDENTITÉ CONFIRMÉE":"IDENTITY CONFIRMED","ÉCHEC DU SCAN":"SCAN FAILED","MOT DE PASSE INCORRECT":"INCORRECT PASSWORD","VÉRIFICATION PAR MOT DE PASSE":"PASSWORD VERIFICATION","SCANNER INDISPONIBLE · MOT DE PASSE REQUIS":"SCANNER UNAVAILABLE · PASSWORD REQUIRED","Accès à l’application":"App access","Profil ADMIN":"ADMIN profile","Modification des attributs":"Attribute change"};
+for(const k in M)if(D[k]===undefined)D[k]=M[k];
+RX.unshift([/Bienvenue (.+?), le système est prêt ?!/g,"Welcome $1, the system is ready!"],[/(\d+) missions? t’attend(?:ent)?\./g,"$1 mission(s) await you."],[/Monsieur /g,"Sir "])}
+
+{const M={"🎼 Pack sonore":"🎼 Sound pack","⚔️ Manga (Système, katana, ombres)":"⚔️ Manga (System, katana, shadows)","🔔 Classique":"🔔 Classic","🗡️ Katana (manga)":"🗡️ Katana (manga)","⚔️ Dégainer (manga)":"⚔️ Unsheathe (manga)","🌑 Arise · extraction d’ombre":"🌑 Arise · shadow extraction","⚡ Power-up (manga)":"⚡ Power-up (manga)","💥 Impact (manga)":"💥 Impact (manga)","🥁 Tension (manga)":"🥁 Tension (manga)","✨ Éclat (manga)":"✨ Sparkle (manga)","🏆 Fanfare du héros":"🏆 Hero fanfare","Session expirée : reconnecte-toi":"Session expired: log in again"};
+for(const k in M)if(D[k]===undefined)D[k]=M[k]}
+
 function tr(s){if(D[s]!==undefined)return D[s];const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);if(m&&m[2]!==s){const t=tr(m[2]);return t===m[2]?s:m[1]+t+m[3]}
  if(s.indexOf(" · ")>0){const p=s.split(" · ").map(tr);if(p.join(" · ")!==s)return p.join(" · ")}
  const e=s.match(/^([^A-Za-zÀ-ÿ0-9\[\(]+)(.+)$/);if(e&&D[e[2]]!==undefined)return e[1]+D[e[2]];
