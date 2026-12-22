@@ -1,0 +1,48 @@
+name: Construire Louis
+on: workflow_dispatch
+env:
+  # Vide = app embarquée. Adresse https = mises à jour à distance.
+  APP_URL: ""
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: |
+          mkdir -p app/www && cp index.html app/www/ && { cp sw.js app/www/ || true; }
+          cd app && npm init -y
+          npm i @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7
+          node -e 'const u=process.env.APP_URL,c={appId:"com.leonard.louis",appName:"Louis Core",webDir:"www"};if(u)c.server={url:u};require("fs").writeFileSync("capacitor.config.json",JSON.stringify(c))'
+          npx cap add android
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA"/><uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>\n    <application#' $M
+          sed -i "s/versionCode 1/versionCode $GITHUB_RUN_NUMBER/" android/app/build.gradle
+          mkdir -p ~/.android && cp ../debug.keystore ~/.android/debug.keystore
+          cd android && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: { name: Louis-Android, path: app/android/app/build/outputs/apk/debug/app-debug.apk }
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - shell: bash
+        run: |
+          mkdir desk && cp index.html desk/ && cd desk
+          cat > main.js <<'JS'
+          const {app,BrowserWindow}=require("electron");
+          const url=require("./url.json");
+          app.whenReady().then(()=>{const w=new BrowserWindow({width:460,height:860,autoHideMenuBar:true});
+            url?w.loadURL(url):w.loadFile("index.html")});
+          app.on("window-all-closed",()=>app.quit());
+          JS
+          node -e 'const f=require("fs");f.writeFileSync("url.json",JSON.stringify(process.env.APP_URL));f.writeFileSync("package.json",JSON.stringify({name:"louis-core",version:"1.0.0",main:"main.js",build:{appId:"com.leonard.louis",productName:"Louis Core",win:{target:"portable"},files:["index.html","main.js","url.json"]}}))'
+          npm i -D electron@37 electron-builder@26
+          npx electron-builder --win --publish never
+      - uses: actions/upload-artifact@v4
+        with: { name: Louis-Windows, path: desk/dist/*.exe }
