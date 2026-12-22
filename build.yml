@@ -2,7 +2,7 @@ name: Construire Louis
 on: workflow_dispatch
 env:
   # Vide = app embarquée. Adresse https = mises à jour à distance.
-  APP_URL: ""
+  APP_URL: "https://black-smoke-943d.leonardouamouno3.workers.dev"
 jobs:
   android:
     runs-on: ubuntu-latest
