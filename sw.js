@@ -1,5 +1,5 @@
 /* LOUIS // CORE : service worker (hors ligne + rappels) */
-const V = "louis-57da080bcb";            /* remplacé à la construction : change à chaque version */
+const V = "louis-maj-1";            /* remplacé à la construction : change à chaque version */
 const RT = "louis-rt";              /* cache durable : reconnaissance des mains (CDN) */
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./icon.svg"];
 const CDN = ["cdn.jsdelivr.net", "storage.googleapis.com"];
@@ -49,7 +49,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const u = new URL(req.url);
   if (u.origin === location.origin) {
-    if (u.pathname.endsWith("/sw.js")) return;
+    if (u.pathname.endsWith("/sw.js") || u.pathname.endsWith("/version.json")) return;
     e.respondWith(req.mode === "navigate" || u.pathname.endsWith(".html") ? pageFirst(req) : stale(req));
   } else if (CDN.includes(u.hostname)) {
     e.respondWith(cdnFirst(req));

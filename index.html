@@ -966,7 +966,7 @@ window.TOK=window.TOK||(()=>{try{return sessionStorage.getItem("louis_tok")||""}
  function bkUI(){if(!ME||ME.role!=="admin"){return}const a=$("acc");if(!a||$("abk"))return;a.insertAdjacentHTML("beforeend",`<div id="abk"><h2 style="margin-top:12px">SAUVEGARDE CHIFFRÉE</h2><div class="q" style="text-align:left">Protège tes comptes et ta progression. Garde le fichier et son mot de passe en lieu sûr.</div><button class="bt" data-bk="x">🔐 Créer une sauvegarde</button><div class="row"><button data-bk="f">♻️ Restaurer (fichier)</button><button data-bk="t">📋 Restaurer (texte copié)</button></div></div>`)}
  {const _a=acc;acc=function(){_a();bkUI()}}
  $("ad").addEventListener("click",e=>{const b=e.target.closest("[data-bk]");if(!b)return;const k=b.dataset.bk;if(k==="x")bkMake();else if(k==="f")pick();else paste()});
- {const _lg=lg;lg=function(){_lg.apply(this,arguments);const d=$("lg");if(d&&!$("lgr")){d.insertAdjacentHTML("beforeend",'<button id="lgr" style="margin-top:10px">♻️ Restaurer une sauvegarde</button>');$("lgr").onclick=pick;d.insertAdjacentHTML("beforeend",'<button id="lgt" style="margin-top:10px">📋 Restaurer (texte copié)</button>');$("lgt").onclick=paste}}}}
+ {const _lg=lg;lg=function(){_lg.apply(this,arguments);const d=$("lg");if(d&&!$("lgr")){d.insertAdjacentHTML("beforeend",'<button id="lgr" style="margin-top:10px">♻️ Restaurer une sauvegarde</button>');$("lgr").onclick=pick;d.insertAdjacentHTML("beforeend",'<button id="lgt" style="margin-top:10px">📋 Restaurer (texte copié)</button>');$("lgt").onclick=()=>{if($("lgz"))return;$("lgt").insertAdjacentHTML("afterend",'<textarea id="lgz" rows="5" placeholder="Appui long ici, puis Coller" style="width:100%;max-width:420px;margin-top:10px;padding:10px;border-radius:12px;background:#000;color:#fff;border:1px solid #3aa0ff;font-size:16px;user-select:text;-webkit-user-select:text"></textarea><button id="lgv" style="margin-top:10px">Valider le texte</button><p id="lgm" style="color:#fff;text-align:center"></p>');$("lgz").focus();$("lgv").onclick=()=>{const t=$("lgz").value.trim();let o=null;try{o=JSON.parse(t)}catch(e){}if(!o||!o.c){$("lgm").textContent=t?"Texte incomplet ou ce n’est pas la sauvegarde. Recopie-la.":"La zone est vide. Colle d’abord la sauvegarde.";return}$("lgm").textContent="";bkRestore(t)}}}}}}
 
 pullUsers();applyDM();draw();theme();if(ME){applyMode();fixAll();launchLock();if(ME.role==="admin")mkBio($("s3"));if(ME.role!=="admin"){mkSet();badge();if(obN())onboard()}}
 })();
@@ -2630,6 +2630,26 @@ if(s0){const bar=document.createElement("div");bar.id="lxbar";
  const move=()=>{const g=document.querySelector("#z9tl .z9tg");if(!g){bar.style.display="";return}bar.style.display="none";if(g.querySelector("[data-lx]"))return;
   [["📊","RAPPORTS",a],["🌒","WHISPER",b],["✨","FOND",c],["🔊","VOIX",v]].forEach(([i,n,src],k)=>{const t=document.createElement("button");t.dataset.lx=k;t.innerHTML=`<span class="ic">${i}</span><b>${n}</b>`;t.onclick=()=>{src.click();if(k===2)toast("Fond : "+mode);if(k===3)toast("Voix : "+VN[vm])};g.appendChild(t)})};
  new MutationObserver(move).observe(s0,{childList:true,subtree:true});move()}
+})();
+</script>
+<style>#lg{overflow-y:auto;justify-content:safe center}#lg>*{flex-shrink:0}</style>
+<script>
+(()=>{if(!location.protocol.startsWith("http"))return;
+const K="louis_maj";let shown="";
+async function check(){try{
+ const r=await fetch("./",{method:"HEAD",cache:"no-store"});if(!r.ok)return;
+ const v=(r.headers.get("etag")||"").replace("W/","");if(!v)return;
+ const old=localStorage.getItem(K);if(!old){localStorage.setItem(K,v);return}
+ if(old===v||shown===v)return;shown=v;
+ let b=document.getElementById("lxmaj");if(b)b.remove();
+ b=document.createElement("div");b.id="lxmaj";b.setAttribute("role","status");
+ b.style.cssText="position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:2147483000;padding:14px;border-radius:14px;background:#0b2a4a;color:#fff;border:1px solid #3aa0ff;white-space:pre-line";
+ const t=document.createElement("div");t.textContent="Nouvelle version disponible";
+ const ok=document.createElement("button");ok.textContent="Mettre à jour";ok.style.cssText="margin-top:10px;padding:10px 16px;border-radius:10px;border:0;background:#3aa0ff;color:#000;font:inherit";
+ ok.onclick=()=>{localStorage.setItem(K,v);location.reload()};
+ b.append(t,ok);document.body.appendChild(b);
+}catch(e){}}
+check();setInterval(check,6e5);document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
 })();
 </script>
 </body></html>
