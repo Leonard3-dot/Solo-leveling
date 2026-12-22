@@ -966,7 +966,7 @@ window.TOK=window.TOK||(()=>{try{return sessionStorage.getItem("louis_tok")||""}
  function bkUI(){if(!ME||ME.role!=="admin"){return}const a=$("acc");if(!a||$("abk"))return;a.insertAdjacentHTML("beforeend",`<div id="abk"><h2 style="margin-top:12px">SAUVEGARDE CHIFFRÉE</h2><div class="q" style="text-align:left">Protège tes comptes et ta progression. Garde le fichier et son mot de passe en lieu sûr.</div><button class="bt" data-bk="x">🔐 Créer une sauvegarde</button><div class="row"><button data-bk="f">♻️ Restaurer (fichier)</button><button data-bk="t">📋 Restaurer (texte copié)</button></div></div>`)}
  {const _a=acc;acc=function(){_a();bkUI()}}
  $("ad").addEventListener("click",e=>{const b=e.target.closest("[data-bk]");if(!b)return;const k=b.dataset.bk;if(k==="x")bkMake();else if(k==="f")pick();else paste()});
- {const _lg=lg;lg=function(){_lg.apply(this,arguments);const d=$("lg");if(d&&!$("lgr")){d.insertAdjacentHTML("beforeend",'<button id="lgr" style="margin-top:10px">♻️ Restaurer une sauvegarde</button>');$("lgr").onclick=pick}}}}
+ {const _lg=lg;lg=function(){_lg.apply(this,arguments);const d=$("lg");if(d&&!$("lgr")){d.insertAdjacentHTML("beforeend",'<button id="lgr" style="margin-top:10px">♻️ Restaurer une sauvegarde</button>');$("lgr").onclick=pick;d.insertAdjacentHTML("beforeend",'<button id="lgt" style="margin-top:10px">📋 Restaurer (texte copié)</button>');$("lgt").onclick=paste}}}}
 
 pullUsers();applyDM();draw();theme();if(ME){applyMode();fixAll();launchLock();if(ME.role==="admin")mkBio($("s3"));if(ME.role!=="admin"){mkSet();badge();if(obN())onboard()}}
 })();
