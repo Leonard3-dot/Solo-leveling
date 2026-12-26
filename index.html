@@ -2483,7 +2483,7 @@ window.onboard=()=>{if(!ME||$("ob"))return;OB["Autre"]=OB["Autre"]||[["Ma tâche
 /* Accès temporaires */
 const DUR=[[0,"∞ Illimité"],[12e4,"2 min (test)"],[36e5,"1 heure"],[864e5,"24 heures"],[6048e5,"7 jours"],[2592e6,"30 jours"]];let WARN=0;
 const _enter=enter;enter=function(u){if(u.role!=="admin"&&u.exp&&Date.now()>=u.exp){try{sessionStorage.removeItem("louis_ses")}catch(x){}if(!$("lg"))lg();const e=$("le");if(e)e.textContent="Accès expiré le "+new Date(u.exp).toLocaleString((window.LGL?LGL():"fr-FR"))+". Demande une prolongation à l’administrateur.";alog("Accès expiré refusé : "+u.name);return}
- _enter(u);setTimeout(()=>{badge();mkSet();applyMode();fixAll();launchLock();if(ME&&ME.role==="admin")mkBio($("s3"));if(ME&&ME.role!=="admin"&&obN())onboard()},300)};
+ _enter(u);setTimeout(()=>{badge();mkSet();applyMode();fixAll();launchLock();if(ME&&ME.role==="admin")mkBio($("s3"));if(ME&&ME.role!=="admin"&&obN()){const w=()=>$("ov")?setTimeout(w,300):onboard();w()}},300)};
 function badge(){let b=$("ab");if(!ME||ME.role==="admin"||!ME.exp){if(b)b.remove();return}const r=ME.exp-Date.now();
  if(r<=0){ME=null;try{sessionStorage.removeItem("louis_ses")}catch(e){}if(typeof gStop==="function")gStop();if(b)b.remove();lg();const e=$("le");if(e)e.textContent="Ton accès temporaire a expiré.";return}
  if(!b){b=document.createElement("div");b.id="ab";b.className="ab";document.body.appendChild(b)}b.textContent="⏳ Accès : "+fmt(r);if(r<6e5&&!WARN){WARN=1;toast("⏳ Ton accès expire dans moins de 10 min")}}
@@ -2762,7 +2762,7 @@ window.TOK=window.TOK||(()=>{try{return sessionStorage.getItem("louis_tok")||""}
  $("th").insertAdjacentHTML("afterend",'<select id="fxi" style="width:100%;margin-top:8px"><option value="low">✨ Effet de fond : léger</option><option value="high">🌌 Effet de fond : intense</option><option value="off">⛔ Effet de fond : désactivé</option></select>');
  $("fxi").value=lvl();$("fxi").onchange=()=>{S.fx=$("fxi").value;sv();fxApply()};fxApply()}
 
-pullUsers();applyDM();draw();theme();if(ME){applyMode();fixAll();launchLock();if(ME.role==="admin")mkBio($("s3"));if(ME.role!=="admin"){mkSet();badge();if(obN())onboard()}}
+pullUsers();applyDM();draw();theme();if(ME){applyMode();fixAll();launchLock();if(ME.role==="admin")mkBio($("s3"));if(ME.role!=="admin"){mkSet();badge();if(obN()){const w=()=>$("ov")?setTimeout(w,300):onboard();w()}}}
 })();
 
 /* --- module 3 --- */
@@ -5477,7 +5477,7 @@ if(gl){
   col*=smoothstep(.03,.34,r)*(1.-smoothstep(.55,1.75,r)*.75);
   col+=vec3(.45,.15,.95)*exp(-pow((r-.2-.008*sin(a*7.+T*2.))*26.,2.))*.8;
   vec2 e=gl_FragCoord.xy/R*2.-1.;float bend=dot(e*e,e*e)+.08*sin(tw*2.+r*9.);
-  col*=1.-smoothstep(.75,1.5,bend);
+  col+=(vec3(.6,.2,1.)*fil+vec3(.25,.03,.55)*f)*smoothstep(.35,1.1,r);col*=.82*(1.-smoothstep(1.3,2.3,bend)*.8);
   col+=vec3(.3,.1,.7)*exp(-pow((bend-.82)*9.,2.))*.45;
   gl_FragColor=vec4(col*O,1.);}`));
  gl.linkProgram(pr);
@@ -5509,5 +5509,18 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("#ov button");i
 },true);
 })();
 </script>
+<style>
+#ov h1{transform:rotate(7deg)!important;text-shadow:0 0 18px #3b82f6!important}
+#ov h1 small{color:#cbd5ff!important}
+#ov>p{transform:rotate(6deg)!important;color:#c4a6ff!important}
+#go{transform:rotate(4deg) perspective(500px) rotateX(12deg)!important;border:2px solid #4f8dff!important;border-radius:28px/10px!important;background:rgba(10,20,90,.75)!important;box-shadow:0 0 22px #2563eb,inset 0 0 16px #1d4ed8!important}
+#lxsh{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#lxsh i{position:absolute;background:linear-gradient(135deg,#8b5cf6 0,#1a0b3a 30%,#05020d 70%,#4c1d95);clip-path:polygon(50% 0,100% 38%,72% 100%,8% 72%,0 24%);filter:drop-shadow(0 0 8px #7c3aed);animation:lxfl 5s ease-in-out infinite alternate}
+@keyframes lxfl{to{translate:8px -16px;rotate:28deg}}
+@media (prefers-reduced-motion:reduce){#lxsh i{animation:none}}
+</style>
+<script>(()=>{const ov=document.getElementById("ov");if(!ov)return;const d=document.createElement("div");d.id="lxsh";d.setAttribute("aria-hidden","true");
+[[25,8,34],[10,21,20],[88,17,48],[72,22,30],[5,37,56],[91,42,44],[82,79,86],[20,86,52],[8,76,24],[89,71,18]].forEach(([x,y,w],i)=>{const e=document.createElement("i");e.style.cssText=`left:calc(${x}% - ${w/2}px);top:${y}%;width:${w}px;height:${w*1.15}px;rotate:${i*37}deg;animation-delay:-${i*.7}s`;d.appendChild(e)});
+document.getElementById("lxkc").after(d)})();</script>
 </body>
 </html>
