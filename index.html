@@ -2044,7 +2044,7 @@ class NSR{constructor(){this.lang=(window.LGL?LGL():"fr-FR")}start(){const P=win
 const SR=NAT&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SpeechRecognition?NSR:(window.SpeechRecognition||window.webkitSpeechRecognition);
 $("mic").onclick=()=>{if(!SR)return toast("Micro non supporté ici");const r=new SR;r.lang=(window.LGL?LGL():"fr-FR");r.onresult=e=>send(e.results[0][0].transcript);r.onerror=()=>toast("Micro indisponible");r.start()};
 setInterval(()=>$("clk").textContent=new Date().toLocaleString((window.LGL?LGL():"fr-FR"),{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),1000);
-$("go").onclick=()=>{try{au().resume()}catch(e){}boot(()=>{$("ov").remove();go2()})};function go2(){const h=new Date().getHours();const g="Bienvenue "+UT()+", le système est prêt ! "+S.ms.filter(m=>!m.d).length+" missions t’attendent.";add(g,"l");say(g);fx("quest","[ SYSTÈME ÉVEILLÉ ]");if(S.wk)wake(true);if(S.gs)gOn();gload();if(S.qa!==T())setTimeout(boardLater,2200);if(S.dp)setTimeout(dexit,3500)};
+$("go").onclick=()=>{try{au().resume()}catch(e){}window.lxStart&&window.lxStart(),boot(()=>{const end=()=>{$("ov").remove();go2()};window.lxEnd?window.lxEnd(end):end()})};function go2(){const h=new Date().getHours();const g="Bienvenue "+UT()+", le système est prêt ! "+S.ms.filter(m=>!m.d).length+" missions t’attendent.";add(g,"l");say(g);fx("quest","[ SYSTÈME ÉVEILLÉ ]");if(S.wk)wake(true);if(S.gs)gOn();gload();if(S.qa!==T())setTimeout(boardLater,2200);if(S.dp)setTimeout(dexit,3500)};
 let W=null,WON=false,AWAKE=0,UNL=!S.vp,SP=0;
 function fx(k,t,s){if(!s)snd(k==="lv"?"lv":k==="arise"?"arise":"quest");if(k==="arise")burst("arise");if(k==="lv"){burst("lv");const h=$("hud");h.classList.add("aw");setTimeout(()=>h.classList.remove("aw"),700)}const d=document.createElement("div");d.className="fx "+k;d.innerHTML="<div class='r'></div><div class='r r2'></div><b>"+esc(t)+"</b>";document.body.appendChild(d);if(k==="lv"){const e=document.querySelector(".s.a");e.classList.add("shk");setTimeout(()=>e.classList.remove("shk"),600)}setTimeout(()=>d.remove(),3400)}
 const WK=/\b(louis|luis|louie|louise|lewis)\b/i;
@@ -3185,7 +3185,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("nav button[data-
  try{history.replaceState(null,"",location.pathname+"#/"+slug(ME.name)+"/"+TN[t])}catch(x){}},true);
 /* 4. Boutons Retour / Quitter */
 function logout(){try{sessionStorage.removeItem("louis_ses")}catch(e){}try{gStop()}catch(e){}ME=null;try{history.replaceState(null,"",location.pathname)}catch(e){}lg()}
-function btns(){const add=(host,id)=>{if(!host||$(id))return;const d=document.createElement("div");d.className="p";d.id=id;d.innerHTML='<h2>SESSION</h2><div class="row"><button class="bt" data-bk="1" style="margin:0">← Retour à l’accueil</button><button class="bt" data-lo="1" style="margin:0">⏻ Quitter</button></div>';host.appendChild(d);
+function btns(){const add=(host,id)=>{if(!host||$(id))return;const d=document.createElement("div");d.className="p";d.id=id;d.innerHTML='<h2>SESSION</h2><div class="row"><button class="bt" data-bk="1" style="margin:0">← Retour à l’accueil</button><button class="bt" data-lo="1" style="margin:0">Quitter</button></div>';host.appendChild(d);
   d.onclick=e=>{if(e.target.closest("[data-bk]")){const b=document.querySelector('nav [data-t="0"]');b&&b.click()}else if(e.target.closest("[data-lo]")){if(confirm("Te déconnecter ?"))logout()}}};
  add(isP()?$("s6"):$("s3"),"sesp")}
 const _e=enter;enter=function(u){_e(u);setTimeout(()=>{neutral();ident();btns();route()},600)};
@@ -3690,7 +3690,7 @@ const D={"Accueil":"Home","Louis":"Louis","Armée":"Army","Journal":"Journal","D
 "Sport (30 min)":"Workout (30 min)","Anglais C1 : écoute + vocabulaire (1h)":"English C1: listening + vocabulary (1h)","Excel avancé : un exercice (1h)":"Advanced Excel: one exercise (1h)","Data science : Python / statistiques (1h)":"Data science: Python / statistics (1h)","Lire en anglais (30 min)":"Read in English (30 min)","Méditer (15 min)":"Meditate (15 min)",
 "Excel avancé : RECHERCHEX, TCD, Power Query":"Advanced Excel: XLOOKUP, pivot tables, Power Query","Anglais niveau C1 : 3 000 mots + écoute quotidienne":"English level C1: 3,000 words + daily listening","Data science : Python, pandas, statistiques":"Data science: Python, pandas, statistics","Premier projet data : analyser un vrai jeu de données":"First data project: analyse a real dataset","Apprendre SQL pour la data":"Learn SQL for data","Améliorer mon projet LOUIS // CORE":"Improve my LOUIS // CORE project","Créer une source de revenus en ligne":"Create an online income source","Construire ma liberté financière":"Build my financial freedom",
 "Atteindre le niveau 5":"Reach level 5","Un bon repas":"A good meal","Soirée film":"Movie night","1h de jeu vidéo":"1h of video games",
-"PERSONNALISATION":"CUSTOMIZATION","Palettes rapides · ou crée la tienne":"Quick palettes · or create your own","Couleur d’accent":"Accent color","Couleur de lueur":"Glow color","Police":"Font","Densité":"Density","Effets":"Effects","Sons":"Sounds","Arrondis":"Rounding","↺ Réinitialiser la personnalisation":"↺ Reset customization","Ma couleur":"My color","⏻ Quitter":"⏻ Log out","🔐 SÉCURITÉ BIOMÉTRIQUE":"🔐 BIOMETRIC SECURITY","Verrouiller au lancement":"Lock on launch","Enregistrer empreinte / visage":"Register fingerprint / face","Protéger les attributs et le profil ADMIN":"Protect attributes and ADMIN profile",
+"PERSONNALISATION":"CUSTOMIZATION","Palettes rapides · ou crée la tienne":"Quick palettes · or create your own","Couleur d’accent":"Accent color","Couleur de lueur":"Glow color","Police":"Font","Densité":"Density","Effets":"Effects","Sons":"Sounds","Arrondis":"Rounding","↺ Réinitialiser la personnalisation":"↺ Reset customization","Ma couleur":"My color","Quitter":"⏻ Log out","🔐 SÉCURITÉ BIOMÉTRIQUE":"🔐 BIOMETRIC SECURITY","Verrouiller au lancement":"Lock on launch","Enregistrer empreinte / visage":"Register fingerprint / face","Protéger les attributs et le profil ADMIN":"Protect attributes and ADMIN profile",
 "🏆 CLASSEMENT DES CHASSEURS":"🏆 HUNTER LEADERBOARD","👁 BESTIAIRE":"👁 BESTIARY","🗡 ARSENAL DE L’OMBRE":"🗡 SHADOW ARSENAL","Aucune créature terrassée.":"No creature slain.","Aucune arme : termine un donjon.":"No weapon: finish a dungeon.","Le Plus Faible":"The Weakest","Chasseur Régulier":"Regular Hunter","Briseur de donjon":"Dungeon Breaker","Sans relâche":"Relentless","Volonté de fer":"Iron Will","Monarque des Ombres":"Shadow Monarch",
 "ESPACE ADMIN":"ADMIN AREA","SESSION":"SESSION","← Retour à l’accueil":"← Back to home","Plus":"More"};
 Object.assign(D,{"EXPLORER":"EXPLORE","PROGRÈS":"PROGRESS","Accepter":"Accept","Gérer":"Manage","Ajouter":"Add","Aucune mission pour l’instant.":"No missions yet.","· RANG":"· RANK","· RANG ":"· RANK ",
@@ -5206,7 +5206,7 @@ if(s0){const bar=document.createElement("div");bar.id="lxbar";
       ${d.titles.length ? `<div class="dg33-map-title"><span>Titres de chasse</span></div><div class="dj-h">${d.titles.map(esc2).join(" · ")}</div>` : ""}`;
   }
   const goBack = () => {
-    if (dj().run && !confirm("Abandonner ce donjon ? Aucune récompense.")) return;
+    if (dj().run && !window.lxOk) { window.lxAsk("Abandonner ce donjon ? Aucune récompense."); return; }
     clearInterval(timer); timer = null; stopAmbient(); dj().run = null; sv(); root.style.backgroundImage = `url("${cur.portal}")`; showView("dg33Portals");
   };
 
@@ -5233,7 +5233,7 @@ if(s0){const bar=document.createElement("div");bar.id="lxbar";
 #s0 button{color:#e8f1ff!important}
 </style>
 <script>(()=>{const s0=document.getElementById("s0"),h=document.getElementById("slHud32");if(s0&&h)s0.prepend(h)})();</script>
-<button id="sysQuit" type="button" class="sys-quit" aria-label="Quitter le système" title="Quitter le système">⏻ Quitter</button>
+<button id="sysQuit" type="button" class="sys-quit" aria-label="Quitter le système" title="Quitter le système">Quitter</button>
 <style>
 .sys-quit {
   position: fixed;
@@ -5453,18 +5453,18 @@ new MutationObserver(skin).observe(document.body,{childList:true});skin();
 .s h2{color:#38bdf8!important}
 header,nav{box-shadow:none!important;border-color:#24466f!important;background:#081020!important}
 </style>
-<style id="lxkm">#ov{isolation:isolate;background:#000!important;overflow:hidden}#lxkc{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 36%,#000 0 8%,#3b0a6e 24%,#000 65%)}</style>
+<style id="lxkm">#ov pre{background:rgba(0,0,0,.72);border-radius:12px;padding:10px}#ov{isolation:isolate;background:#000!important;overflow:hidden}#lxkc{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 36%,#000 0 8%,#3b0a6e 24%,#000 65%)}</style>
 <script>
-(()=>{const ov=document.getElementById("ov");if(!ov)return;
+window.lxStart=()=>{const ov=document.getElementById("ov");
 const cv=document.createElement("canvas");cv.id="lxkc";cv.setAttribute("aria-hidden","true");ov.prepend(cv);
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const gl=cv.getContext("webgl",{antialias:false,powerPreference:"low-power"});
 const orb=()=>ov.querySelector(".orb");
-let t0=performance.now(),suckAt=0,last=0,U;
+let t0=performance.now(),suck=0,suckAt=0,last=0,U;
 if(gl){
  const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s},pr=gl.createProgram();
  gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
- gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision mediump float;uniform vec2 R,C;uniform float T,O,S;
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 R,C;uniform float T,O,S;
  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
  void main(){vec2 q=(gl_FragCoord.xy-C)/R.x;float r=length(q)+.001,a=atan(q.y,q.x);
@@ -5495,32 +5495,14 @@ function draw(now){
  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform2f(U.C,x*cv.width/innerWidth,(innerHeight-y)*cv.height/innerHeight);
  gl.uniform1f(U.T,(now-t0)/1000);gl.uniform1f(U.O,Math.min(1,(now-t0)/1600));gl.uniform1f(U.S,s);gl.drawArrays(gl.TRIANGLES,0,3)}
 requestAnimationFrame(draw);
-if(still)return;
-const items=()=>[...ov.children].filter(e=>e!==cv);
-const toward=e=>{const o=orb(),a=o.getBoundingClientRect(),b=e.getBoundingClientRect();return [a.left+a.width/2-b.left-b.width/2,a.top+a.height/2-b.top-b.height/2]};
-items().forEach((e,i)=>{
- e.animate([{scale:".2",rotate:"-35deg",opacity:0},{scale:"1",rotate:"0deg",opacity:1}],{duration:1400,delay:i*90,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"});
- e.animate([{translate:"0 0",scale:"1 1",rotate:"0deg"},{translate:(i%2?3:-3)+"px -3px",scale:"1.018 .982",rotate:(i%2?.7:-.7)+"deg"},{translate:"0 2px",scale:".985 1.015",rotate:"0deg"}],{duration:3600+i*350,delay:1700,iterations:Infinity,direction:"alternate",easing:"ease-in-out"})});
-let pass=false,busy=false;
-document.addEventListener("click",ev=>{const b=ev.target.closest("#ov button");if(!b||pass||!/VEILLER|AWAKEN/i.test(b.textContent))return;
- ev.preventDefault();ev.stopImmediatePropagation();if(busy)return;busy=true;suckAt=performance.now();
- const an=items().map((e,i)=>{const [dx,dy]=toward(e);return e.animate([{translate:"0 0",scale:"1",rotate:"0deg",filter:"blur(0)",opacity:1},{translate:dx+"px "+dy+"px",scale:"0",rotate:(i%2?220:-220)+"deg",filter:"blur(4px)",opacity:0}],{duration:850,delay:i*40,easing:"cubic-bezier(.6,0,.9,.4)",fill:"forwards"})});
- setTimeout(()=>{an.forEach(a=>a.cancel());pass=true;b.click();pass=false;busy=false},1100);
-},true);
-})();
+window.lxEnd=cb=>{if(still)return cb();suckAt=performance.now();
+ const o=orb().getBoundingClientRect();ov.style.transformOrigin=(o.left+o.width/2)+"px "+(o.top+o.height/2)+"px";
+ ov.animate([{scale:"1",rotate:"0deg",opacity:1},{scale:"0",rotate:"200deg",opacity:0}],{duration:900,easing:"cubic-bezier(.6,0,.9,.4)",fill:"forwards"});setTimeout(cb,900)};
+};
 </script>
-<style>
-#ov h1{transform:rotate(7deg)!important;text-shadow:0 0 18px #3b82f6!important}
-#ov h1 small{color:#cbd5ff!important}
-#ov>p{transform:rotate(6deg)!important;color:#c4a6ff!important}
-#go{transform:rotate(4deg) perspective(500px) rotateX(12deg)!important;border:2px solid #4f8dff!important;border-radius:28px/10px!important;background:rgba(10,20,90,.75)!important;box-shadow:0 0 22px #2563eb,inset 0 0 16px #1d4ed8!important}
-#lxsh{position:fixed;inset:0;z-index:-1;pointer-events:none}
-#lxsh i{position:absolute;background:linear-gradient(135deg,#8b5cf6 0,#1a0b3a 30%,#05020d 70%,#4c1d95);clip-path:polygon(50% 0,100% 38%,72% 100%,8% 72%,0 24%);filter:drop-shadow(0 0 8px #7c3aed);animation:lxfl 5s ease-in-out infinite alternate}
-@keyframes lxfl{to{translate:8px -16px;rotate:28deg}}
-@media (prefers-reduced-motion:reduce){#lxsh i{animation:none}}
-</style>
-<script>(()=>{const ov=document.getElementById("ov");if(!ov)return;const d=document.createElement("div");d.id="lxsh";d.setAttribute("aria-hidden","true");
-[[25,8,34],[10,21,20],[88,17,48],[72,22,30],[5,37,56],[91,42,44],[82,79,86],[20,86,52],[8,76,24],[89,71,18]].forEach(([x,y,w],i)=>{const e=document.createElement("i");e.style.cssText=`left:calc(${x}% - ${w/2}px);top:${y}%;width:${w}px;height:${w*1.15}px;rotate:${i*37}deg;animation-delay:-${i*.7}s`;d.appendChild(e)});
-document.getElementById("lxkc").after(d)})();</script>
+<style>#lxc{width:min(88vw,360px);margin:auto;padding:20px;border-radius:14px;border:1px solid #24466f;background:#0a1426;color:#e8f1ff;text-align:center}#lxc::backdrop{background:#000b}#lxc button{margin:14px 6px 0;padding:10px 20px;border-radius:10px;border:1px solid #24466f;background:#10233f;color:#e8f1ff;font:inherit}</style>
+<script>(()=>{let last=null;document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.closest("#lxc"))last=b},true);
+window.lxAsk=msg=>{const t=last,d=document.createElement("dialog");d.id="lxc";d.innerHTML="<div></div><button>Annuler</button><button>Abandonner</button>";d.firstChild.textContent=msg;
+const [no,yes]=d.querySelectorAll("button");no.onclick=()=>d.close();yes.onclick=()=>{d.close();window.lxOk=true;t&&t.click();window.lxOk=false};d.onclose=()=>d.remove();document.body.appendChild(d);d.showModal()}})();</script>
 </body>
 </html>
