@@ -1850,14 +1850,14 @@ button { border-radius: var(--sl-radius); min-height: 40px; }
   <div class="slh-bottom-row">
     <div class="slh-card slh-foot-card">
       <div class="slh-foot-title">🏆 OBJECTIFS ACTUELS</div>
-      <div class="slh-foot-sub">5 validations = 1 niveau</div>
+      <div class="slh-foot-sub">Palier de 5 missions</div>
       <div class="slh-xpbar"><i id="slhObjFill" style="width:40%"></i></div>
       <div class="slh-foot-val" id="slhObjTxt">0 / 5</div>
     </div>
     <div class="slh-card slh-foot-card slh-gold-card">
       <div class="slh-foot-title">✦ RÉCOMPENSE DU JOUR</div>
       <div class="slh-gold-big">+100 XP</div>
-      <div class="slh-foot-sub">Connecte-toi demain !</div>
+      <button type="button" id="slhDaily">Réclamer</button>
     </div>
   </div>
 </section>
@@ -3892,7 +3892,7 @@ if(s0){const bar=document.createElement("div");bar.id="lxbar";
  v.onclick=()=>{vm=vm==="fr"?"jp":vm==="jp"?"off":"fr";hush();v.textContent="🔊 Voix : "+VN[vm];try{localStorage.setItem("louis_voix",vm)}catch(e){}};
  s0.appendChild(bar);
  const move=()=>{const g=document.querySelector("#z9tl .z9tg");if(!g){bar.style.display="";return}bar.style.display="none";if(g.querySelector("[data-lx]"))return;
-  [["📊","RAPPORTS",a],["🌒","WHISPER",b],["✨","FOND",c],["🔊","VOIX",v]].forEach(([i,n,src],k)=>{const t=document.createElement("button");t.dataset.lx=k;t.innerHTML=`<span class="ic">${i}</span><b>${n}</b>`;t.onclick=()=>{src.click();if(k===2)toast("Fond : "+mode);if(k===3)toast("Voix : "+VN[vm])};g.appendChild(t)})};
+  [["🌒","MURMURE AUDIO",b],["✨","FOND",c],["🔊","VOIX",v]].forEach(([i,n,src],k)=>{const t=document.createElement("button");t.dataset.lx=k;t.innerHTML=`<span class="ic">${i}</span><b>${n}</b>`;t.onclick=()=>{src.click();if(k===1)toast("Fond : "+mode);if(k===2)toast("Voix : "+VN[vm])};g.appendChild(t)})};
  new MutationObserver(move).observe(s0,{childList:true,subtree:true});move()}
 })();
 
@@ -4531,7 +4531,7 @@ if(s0){const bar=document.createElement("div");bar.id="lxbar";
       try {
         if (typeof S === "object" && S) {
           if (!Array.isArray(S.ms)) S.ms = [];
-          S.ms.push({ id: "sug_" + Date.now(), t: title, a: attr, d: false, done: false });
+          S.ms.push({ id: "sug_" + Date.now(), t: title, a: attr, x: 30, d: 0, h: "" });
           if (typeof sv === "function") sv();
           if (typeof draw === "function") draw();
           if (typeof window.syncRemindersToIDB === "function") window.syncRemindersToIDB(false);
@@ -5044,5 +5044,89 @@ if(s0){const bar=document.createElement("div");bar.id="lxbar";
 #s0 button{color:#e8f1ff!important}
 </style>
 <script>(()=>{const s0=document.getElementById("s0"),h=document.getElementById("slHud32");if(s0&&h)s0.prepend(h)})();</script>
+<button id="sysQuit" type="button" class="sys-quit" aria-label="Quitter le système" title="Quitter le système">⏻ Quitter</button>
+<style>
+.sys-quit {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  right: 14px;
+  z-index: 9998;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #94b8d8;
+  background: rgba(6, 12, 28, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(255,255,255,0.04);
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s, box-shadow .2s, transform .15s;
+}
+.sys-quit:hover, .sys-quit:focus-visible {
+  color: #e0f2fe;
+  border-color: rgba(125, 211, 252, 0.55);
+  background: rgba(14, 40, 72, 0.92);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+  outline: none;
+}
+.sys-quit:active {
+  transform: scale(0.96);
+  color: #7dd3fc;
+}
+.sys-quit-hide {
+  display: none !important;
+}
+</style>
+<script>
+/* Bouton Quitter moderne — conserve logout() existant */
+(() => {
+  const q = document.getElementById("sysQuit");
+  if (!q) return;
+
+  const doQuit = () => {
+    if (!confirm("Quitter le système ?\nTu devras te reconnecter pour continuer.")) return;
+    try {
+      if (typeof logout === "function") logout();
+      else {
+        try { sessionStorage.removeItem("louis_ses"); } catch (e) {}
+        try { if (typeof gStop === "function") gStop(); } catch (e) {}
+        location.reload();
+      }
+    } catch (e) {
+      try { sessionStorage.removeItem("louis_ses"); } catch (x) {}
+      location.reload();
+    }
+  };
+
+  q.addEventListener("click", doQuit);
+
+  /* Visible seulement quand le système est éveillé (pas sur overlay / login) */
+  const sync = () => {
+    const ov = document.getElementById("ov");
+    const lg = document.getElementById("lg");
+    const hidden = !!(ov && ov.isConnected) || !!(lg && lg.isConnected);
+    q.classList.toggle("sys-quit-hide", hidden);
+  };
+  sync();
+  const mo = new MutationObserver(sync);
+  mo.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<script>
+/* Récompense du jour réelle (une fois par jour) + réparation des missions sans XP */
+(()=>{try{
+let fixed=0;(S.ms||[]).forEach(m=>{if(!(m.x>0)){m.x=30;fixed=1}});if(!Number.isFinite(S.xp)){S.xp=0;fixed=1}if(fixed){sv();draw()}
+const b=document.getElementById("slhDaily");if(!b)return;
+const ui=()=>{const got=S.daily===T(),t=got?"✓ Reçue, reviens demain":"Réclamer";if(b.textContent!==t)b.textContent=t;b.disabled=got};
+b.onclick=()=>{if(S.daily===T())return;S.daily=T();gain(100);sv();ui();toast("✦ +100 XP")};
+ui();setInterval(ui,2000);
+}catch(e){console.error("daily",e)}})();
+</script>
 </body>
 </html>
