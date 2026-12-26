@@ -5526,5 +5526,31 @@ window.confirm=m=>later(m,{},false);window.prompt=(m,v)=>later(m,{input:1,value:
 window.lxAsk=m=>window.confirm(m)})();</script>
 <style>body #sysQuit#sysQuit{top:calc(14px + env(safe-area-inset-top,0px))!important;bottom:auto!important;left:auto!important;right:78px!important;padding:8px 12px!important}</style>
 <style>body:not(:has(#ov)):not(:has(#lg)) #lgq{display:none!important}</style>
+<style>body #z9f#z9f{transform:scale(.8);transform-origin:left bottom;opacity:.85}</style>
+<script>
+(()=>{const P={
+dis:["🎯","Discipline",[["Ranger ton espace (10 min)","Un espace clair avant de commencer."],["Préparer demain","Note tes 3 priorités avant de dormir."],["30 min sans réseaux sociaux","Pose le téléphone loin de toi."]]],
+int:["📖","Intelligence",[["Lire 10 pages","Note une idée à retenir."],["Apprendre 10 mots","Dans la langue de ton choix."],["Étudier une notion (20 min)","Explique-la ensuite avec tes mots."]]],
+pro:["📊","Productivité",[["Bloc de travail (25 min)","Une seule tâche, sans interruption."],["Terminer une tâche en attente","Choisis celle que tu repousses."],["Faire le bilan du jour","Ce qui avance, ce qui bloque."]]],
+com:["💬","Communication",[["Envoyer un message utile","Celui que tu repoussais."],["Parler 5 min à voix haute","Résume ce que tu as appris."],["Prendre des nouvelles d’un proche","Un appel court suffit."]]],
+san:["🏃","Santé",[["Marcher 15 minutes","À un rythme confortable."],["Étirements (10 min)","En douceur, sans forcer."],["Se coucher à l’heure","Coupe les écrans un peu avant."]]],
+con:["⭐","Confiance",[["Écrire 3 réussites","Même petites."],["Oser une question","En cours, au travail ou en ligne."],["Montrer ton travail","Partage une chose que tu as faite."]]]};
+function fill(){
+ const list=document.getElementById("slhSugList");if(!list||typeof S!=="object"||!S)return;
+ const day=new Date().toISOString().slice(0,10),who=(typeof ME!=="undefined"&&ME&&ME.name)||"";
+ const seed=[...(day+who)].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,7),at=S.at||{};
+ const keys=Object.keys(P).map((k,i)=>[k,Number(at[k]||0),(seed>>i*3)&7]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);
+ if((S.fa||0)>=70)keys.splice(0,0,...keys.splice(keys.indexOf("san"),1));
+ [...list.querySelectorAll(".slh-sug-item")].slice(0,3).forEach((it,i)=>{
+  const k=keys[i],[ico,label,tasks]=P[k],[t,d]=(S.fa||0)>=70&&k==="san"?tasks[2]:tasks[(seed+i)%tasks.length];
+  const btn=it.querySelector(".slh-accept"),done=(S.ms||[]).some(m=>m.t===t),sig=t+done;if(btn.dataset.sig===sig)return;btn.dataset.sig=sig;
+  it.querySelector(".slh-sug-ico").textContent=ico;it.querySelector("b").textContent=t;
+  it.querySelector("small").textContent=d+((S.fa||0)>=70&&k==="san"?" Tu es fatigué.":" À renforcer : "+label+".");
+  it.querySelector(".slh-xp-tag").textContent="+"+(i?30:40)+" XP";
+  btn.dataset.t=t;btn.dataset.a=k;btn.disabled=done;btn.textContent=done?"Ajoutée ✓":"Accepter"});
+}
+fill();setInterval(fill,3000);
+})();
+</script>
 </body>
 </html>
