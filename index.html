@@ -2320,14 +2320,14 @@ $("ad").onchange=e=>{if(e.target.id==="gf"){S.gf=e.target.checked;sv();syncAI()}
 $("ad").onclick=async e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id;
  if(a==="au"){const n=$("an").value.trim(),p=$("ap2").value;if(!n||p.length<6)return toast("Nom + mot de passe (6 min.)");const salt=rid(),u={id:rid(),name:n,role:"joueur",salt,hash:await hsh(p,salt)};AU.users.push(u);try{localStorage.setItem("louis_"+u.id,JSON.stringify({lv:1,xp:0,g:0,at:{dis:5,int:5,pro:5,com:5,san:5,con:5},sk:[0,0,0,0,0,0],ti:[]}))}catch(x){}alog("Joueur créé : "+n);asv();if(window.autoPush)autoPush();adm()}
  else if(a==="du"){const u=AU.users.find(x=>x.id===id);if(u&&confirm("Supprimer "+u.name+" et ses données ?")){(AU.del=AU.del||[]).push(id);AU.users=AU.users.filter(x=>x.id!==id);try{localStorage.removeItem("louis_"+id)}catch(x){}alog("Compte supprimé : "+u.name);asv();adm()}}
- else if(a==="rp"){const u=AU.users.find(x=>x.id===id),p=prompt("Nouveau mot de passe pour "+u.name+" (6 min.)");if(p&&p.length>=6){u.salt=rid();u.hash=await hsh(p,u.salt);u.pwt=Date.now();alog("Mot de passe réinitialisé : "+u.name);asv();if(window.autoPush)autoPush();toast("Mot de passe modifié")}}
+ else if(a==="rp"){const u=AU.users.find(x=>x.id===id),p=await lxPrompt("Nouveau mot de passe pour "+u.name+" (6 min.)");if(p&&p.length>=6){u.salt=rid();u.hash=await hsh(p,u.salt);u.pwt=Date.now();alog("Mot de passe réinitialisé : "+u.name);asv();if(window.autoPush)autoPush();toast("Mot de passe modifié")}}
  else if(a==="cp"){const o=$("op").value,n=$("np").value;if(n.length<6)return toast("Nouveau mot de passe trop court");if(await hsh(o,ME.salt)!==ME.hash)return toast("Mot de passe actuel incorrect");ME.salt=rid();ME.hash=await hsh(n,ME.salt);alog("Mot de passe modifié");asv();toast("Mot de passe modifié")}
  else if(a==="gi"){const G=GP();if(!G)return toast("Disponible uniquement dans l’APK");toast("Choisis le fichier Gemma (.task) — copie en cours, patience…");G.importModel().then(()=>{toast("Modèle importé");gload().then(adm)}).catch(x=>toast(x.message||"Import annulé"))}
  else if(a==="gl"){toast("Chargement de Gemma…");gload().then(o=>{toast(o?"Gemma prêt ✅":"Échec : importe d’abord le modèle");adm()})}
  else if(a==="gt"){if(!GEM)return toast("Charge d’abord Gemma");toast("Gemma réfléchit…");try{const t=await gcall("",[{role:"user",text:"Présente-toi en une phrase."}]);sysw("[ TEST GEMMA ]",t,"[ OK ]")}catch(x){toast("Erreur : "+x.message)}}
  else if(a==="pc"||a==="pm"||a==="pn"){$("pst").textContent=({pc:"Caméra",pm:"Micro",pn:"Notifications"})[a]+" : "+await perm(a)}
  else if(a==="cl"){AU.log=[];asv();adm()}
- else if(a==="rs"){const p=prompt("Mot de passe admin pour confirmer");if(p&&await hsh(p,ME.salt)===ME.hash){try{localStorage.removeItem(KEY)}catch(x){}alog("Progression réinitialisée");location.reload()}else toast("Annulé")}};
+ else if(a==="rs"){const p=await lxPrompt("Mot de passe admin pour confirmer");if(p&&await hsh(p,ME.salt)===ME.hash){try{localStorage.removeItem(KEY)}catch(x){}alog("Progression réinitialisée");location.reload()}else toast("Annulé")}};
 /* ===== v2 : pile de missions, donjon avec preuve, inventaire, animations ===== */
 let FLY=null,DLS="";
 const GO=[[1,"Anglais C1"],[3,"Excel avancé"],[2,"Data science"]];
@@ -2670,18 +2670,18 @@ window.TOK=window.TOK||(()=>{try{return sessionStorage.getItem("louis_tok")||""}
  /* sauvegarde chiffrée (AES-GCM, clé dérivée par PBKDF2) */
  const te=new TextEncoder(),td=new TextDecoder(),b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  const kdf=async(p,salt)=>crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:200000,hash:"SHA-256"},await crypto.subtle.importKey("raw",te.encode(p),"PBKDF2",false,["deriveKey"]),{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
- const bkMake=async()=>{const p=prompt("Mot de passe de la sauvegarde (8 caractères min.). Sans lui, elle est illisible :");if(!p||p.length<8)return toast("Sauvegarde annulée");
+ const bkMake=async()=>{const p=await lxPrompt("Mot de passe de la sauvegarde (8 caractères min.). Sans lui, elle est illisible :");if(!p||p.length<8)return toast("Sauvegarde annulée");
   const ls={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^louis/.test(k)&&k!=="louis_cur"&&!/^louis_bio_/.test(k))ls[k]=localStorage.getItem(k)}
   const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await kdf(p,salt),te.encode(JSON.stringify({v:1,t:Date.now(),ls})));
   const out=JSON.stringify({v:1,s:b64(salt),i:b64(iv),c:b64(ct)});try{await navigator.clipboard.writeText(out)}catch(e){}
   try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out],{type:"application/json"}));a.download="louis-sauvegarde.json";document.body.appendChild(a);a.click();a.remove()}catch(e){}toast("🔐 Sauvegarde créée (fichier et presse-papiers)");snd("send")};
- const bkRestore=async txt=>{try{const o=JSON.parse(txt),p=prompt("Mot de passe de la sauvegarde :");if(!p)return;const d=JSON.parse(td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(o.i)},await kdf(p,ub(o.s)),ub(o.c))));
-   if(!confirm("Restaurer cette sauvegarde ? Les données actuelles de cet appareil seront remplacées."))return;
-   const np=prompt("Nouveau mot de passe administrateur (facultatif, 6 caractères min.). Laisse vide pour garder l’ancien :");
+ const bkRestore=async txt=>{try{const o=JSON.parse(txt),p=await lxPrompt("Mot de passe de la sauvegarde :");if(!p)return;const d=JSON.parse(td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(o.i)},await kdf(p,ub(o.s)),ub(o.c))));
+   if(!await lxConfirm("Restaurer cette sauvegarde ? Les données actuelles de cet appareil seront remplacées."))return;
+   const np=await lxPrompt("Nouveau mot de passe administrateur (facultatif, 6 caractères min.). Laisse vide pour garder l’ancien :");
    if(np&&np.length>=6){for(const k in d.ls){let j;try{j=JSON.parse(d.ls[k])}catch(e){continue}if(j&&Array.isArray(j.users)){const a=j.users.find(u=>u.role==="admin");if(a){a.salt=rid();a.hash=await hsh(np,a.salt);a.pwt=Date.now();d.ls[k]=JSON.stringify(j)}}}}
    for(const k in d.ls)localStorage.setItem(k,d.ls[k]);toast("♻️ Sauvegarde restaurée");setTimeout(()=>location.reload(),600)}catch(e){toast("Sauvegarde illisible ou mot de passe incorrect")}};
  const pick=()=>{const i=document.createElement("input");i.type="file";i.accept=".json,application/json";i.onchange=()=>{const f=i.files[0];if(f)f.text().then(bkRestore)};i.click()};
- const paste=async()=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){}if(!t)t=prompt("Colle ici la sauvegarde :")||"";if(t)bkRestore(t)};
+ const paste=async()=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){}if(!t)t=await lxPrompt("Colle ici la sauvegarde :")||"";if(t)bkRestore(t)};
  function bkUI(){if(!ME||ME.role!=="admin"){return}const a=$("acc");if(!a||$("abk"))return;a.insertAdjacentHTML("beforeend",`<div id="abk"><h2 style="margin-top:12px">SAUVEGARDE CHIFFRÉE</h2><div class="q" style="text-align:left">Protège tes comptes et ta progression. Garde le fichier et son mot de passe en lieu sûr.</div><button class="bt" data-bk="x">🔐 Créer une sauvegarde</button><div class="row"><button data-bk="f">♻️ Restaurer (fichier)</button><button data-bk="t">📋 Restaurer (texte copié)</button></div></div>`)}
  {const _a=acc;acc=function(){_a();bkUI()}}
  $("ad").addEventListener("click",e=>{const b=e.target.closest("[data-bk]");if(!b)return;const k=b.dataset.bk;if(k==="x")bkMake();else if(k==="f")pick();else paste()});
@@ -5206,7 +5206,7 @@ if(s0){const bar=document.createElement("div");bar.id="lxbar";
       ${d.titles.length ? `<div class="dg33-map-title"><span>Titres de chasse</span></div><div class="dj-h">${d.titles.map(esc2).join(" · ")}</div>` : ""}`;
   }
   const goBack = () => {
-    if (dj().run && !window.lxOk) { window.lxAsk("Abandonner ce donjon ? Aucune récompense."); return; }
+    if (dj().run && !confirm("Abandonner ce donjon ? Aucune récompense.")) return;
     clearInterval(timer); timer = null; stopAmbient(); dj().run = null; sv(); root.style.backgroundImage = `url("${cur.portal}")`; showView("dg33Portals");
   };
 
@@ -5465,20 +5465,26 @@ if(gl){
  const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s},pr=gl.createProgram();
  gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 R,C;uniform float T,O,S;
- float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float h(vec2 p){p=fract(p*vec2(.1031,.1137));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
- void main(){vec2 q=(gl_FragCoord.xy-C)/R.x;float r=length(q)+.001,a=atan(q.y,q.x);
-  float tw=a+(2.6+S*5.)*log(r)-T*(.35+S*3.);vec2 d=vec2(cos(tw),sin(tw));
-  float depth=.22/r+T*(.12+S);
-  float f=n(d*2.5+depth)*.6+n(d*6.+depth*2.3)*.4;
-  float arm=pow(.5+.5*sin(tw*3.+f*4.),3.);
-  float fil=pow(1.-abs(2.*n(d*4.+vec2(depth*1.7,r*3.))-1.),14.);
-  vec3 col=vec3(.22,.02,.42)*f*f*1.6+vec3(.55,.12,1.)*arm*f*.9+vec3(.75,.55,1.)*fil*.8+vec3(.1,.45,1.)*fil*arm;
-  col*=smoothstep(.03,.34,r)*(1.-smoothstep(.55,1.75,r)*.75);
-  col+=vec3(.45,.15,.95)*exp(-pow((r-.2-.008*sin(a*7.+T*2.))*26.,2.))*.8;
-  vec2 e=gl_FragCoord.xy/R*2.-1.;float bend=dot(e*e,e*e)+.08*sin(tw*2.+r*9.);
-  col+=(vec3(.6,.2,1.)*fil+vec3(.25,.03,.55)*f)*smoothstep(.35,1.1,r);col*=.82*(1.-smoothstep(1.3,2.3,bend)*.8);
-  col+=vec3(.3,.1,.7)*exp(-pow((bend-.82)*9.,2.))*.45;
+ float fb(vec2 p){float v=0.,a=.5;for(int k=0;k<4;k++){v+=a*n(p);p=p*2.03+17.1;a*=.5;}return v;}
+ void main(){vec2 q=(gl_FragCoord.xy-C)/R.x;q.y*=1.12;float r=length(q)+.002,a=atan(q.y,q.x);
+  float tw=a+(2.4+S*5.)*log(r)-T*(.32+S*3.);vec2 d=vec2(cos(tw),sin(tw));
+  float z=.28/(r+.04)+T*(.16+S*1.5);
+  float w=fb(d*1.6+z*.7);
+  float f=fb(d*3.+vec2(z,r*4.)+w*2.2);
+  float fil=pow(1.-abs(2.*fb(d*5.+vec2(z*1.4,r*2.)+w*1.5)-1.),9.);
+  float thin=pow(1.-abs(2.*n(d*16.+vec2(z*2.,w*5.))-1.),18.);
+  float cloud=smoothstep(.34,.78,f);
+  vec3 col=mix(vec3(.015,0.,.05),vec3(.3,.04,.62),cloud);
+  col+=vec3(.55,.16,1.)*pow(cloud,3.)*.9+vec3(.6,.3,1.)*fil*(.25+cloud)+vec3(.8,.75,1.)*thin*cloud*.8+vec3(.05,.35,1.)*fil*w*.9;
+  col*=.4+.9*smoothstep(.25,.75,w);
+  col*=smoothstep(.04,.42,r);
+  col+=vec3(.35,.12,.9)*exp(-pow((r-.19-.025*(f-.5))*17.,2.))*(.4+f);
+  vec2 g=vec2(a*40.,.6/r+T*1.3),c=floor(g);
+  col+=vec3(.75,.7,1.)*step(.965,h(c))*smoothstep(.5,0.,length((fract(g)-.5)*vec2(1.6,1.)))*smoothstep(.12,.5,r);
+  vec2 e=gl_FragCoord.xy/R*2.-1.;col*=1.-smoothstep(.55,2.,dot(e,e))*.75;
+  col=col/(1.+col*.35)*1.15;
   gl_FragColor=vec4(col*O,1.);}`));
  gl.linkProgram(pr);
  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);
@@ -5500,9 +5506,20 @@ window.lxEnd=cb=>{if(still)return cb();suckAt=performance.now();
  ov.animate([{scale:"1",rotate:"0deg",opacity:1},{scale:"0",rotate:"200deg",opacity:0}],{duration:900,easing:"cubic-bezier(.6,0,.9,.4)",fill:"forwards"});setTimeout(cb,900)};
 };
 </script>
-<style>#lxc{width:min(88vw,360px);margin:auto;padding:20px;border-radius:14px;border:1px solid #24466f;background:#0a1426;color:#e8f1ff;text-align:center}#lxc::backdrop{background:#000b}#lxc button{margin:14px 6px 0;padding:10px 20px;border-radius:10px;border:1px solid #24466f;background:#10233f;color:#e8f1ff;font:inherit}</style>
-<script>(()=>{let last=null;document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.closest("#lxc"))last=b},true);
-window.lxAsk=msg=>{const t=last,d=document.createElement("dialog");d.id="lxc";d.innerHTML="<div></div><button>Annuler</button><button>Abandonner</button>";d.firstChild.textContent=msg;
-const [no,yes]=d.querySelectorAll("button");no.onclick=()=>d.close();yes.onclick=()=>{d.close();window.lxOk=true;t&&t.click();window.lxOk=false};d.onclose=()=>d.remove();document.body.appendChild(d);d.showModal()}})();</script>
+<style>#lxc{width:min(88vw,360px);margin:auto;padding:20px;border-radius:14px;border:1px solid #24466f;background:#0a1426;color:#e8f1ff;text-align:center}#lxc::backdrop{background:#000b}#lxc input{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:10px;border-radius:10px;border:1px solid #24466f;background:#050b18;color:#fff;font:inherit}#lxc div{white-space:pre-line}#lxc button{margin:14px 6px 0;padding:10px 20px;border-radius:10px;border:1px solid #24466f;background:#10233f;color:#e8f1ff;font:inherit}</style>
+<script>(()=>{let last=null,ans=null;
+document.addEventListener("click",e=>{if(!e.target.closest("#lxc"))last=e.target},true);
+const box=(msg,o={})=>new Promise(res=>{const d=document.createElement("dialog");d.id="lxc";
+ d.innerHTML='<div></div>'+(o.input?'<input autocomplete="off">':'')+(o.alert?'':'<button>Annuler</button>')+'<button>OK</button>';
+ d.firstChild.textContent=String(msg);const f=d.querySelector("input"),bs=d.querySelectorAll("button");
+ if(f){f.type=/passe/i.test(msg)?"password":"text";f.value=o.value||"";f.onkeydown=e=>{if(e.key==="Enter")bs[bs.length-1].click()}}
+ let out=o.input?null:false;bs[bs.length-1].onclick=()=>{out=f?f.value:true;d.close()};if(!o.alert)bs[0].onclick=()=>d.close();
+ d.onclose=()=>{d.remove();res(out)};document.body.appendChild(d);d.showModal()});
+window.lxConfirm=m=>box(m);window.lxPrompt=(m,v)=>box(m,{input:1,value:v});
+window.alert=m=>{box(m,{alert:1})};
+const later=(m,o,fail)=>{if(ans&&ans.m===m){const v=ans.v;ans=null;return v}
+ const t=last;box(m,o).then(v=>{if(v===fail||!t)return;ans={m,v};t.click();ans=null});return fail};
+window.confirm=m=>later(m,{},false);window.prompt=(m,v)=>later(m,{input:1,value:v},null);
+window.lxAsk=m=>window.confirm(m)})();</script>
 </body>
 </html>
