@@ -5453,7 +5453,7 @@ new MutationObserver(skin).observe(document.body,{childList:true});skin();
 .s h2{color:#38bdf8!important}
 header,nav{box-shadow:none!important;border-color:#24466f!important;background:#081020!important}
 </style>
-<style id="lxkm">#ov pre{background:rgba(0,0,0,.72);border-radius:12px;padding:10px}#ov{isolation:isolate;background:#000!important;overflow:hidden}#lxkc{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 36%,#000 0 8%,#3b0a6e 24%,#000 65%)}</style>
+<style id="lxkm">#ov.lxout{background:transparent!important}#ov.lxout #lxkc{background:none}#ov pre{background:rgba(0,0,0,.72);border-radius:12px;padding:10px}#ov{isolation:isolate;background:#000!important;overflow:hidden}#lxkc{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 36%,#000 0 8%,#3b0a6e 24%,#000 65%)}</style>
 <script>
 window.lxStart=()=>{const ov=document.getElementById("ov");
 const cv=document.createElement("canvas");cv.id="lxkc";cv.setAttribute("aria-hidden","true");ov.prepend(cv);
@@ -5464,11 +5464,11 @@ let t0=performance.now(),suck=0,suckAt=0,last=0,U;
 if(gl){
  const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s},pr=gl.createProgram();
  gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
- gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 R,C;uniform float T,O,S;
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 R,C;uniform float T,O,S,K;
  float h(vec2 p){p=fract(p*vec2(.1031,.1137));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
  float fb(vec2 p){float v=0.,a=.5;for(int k=0;k<4;k++){v+=a*n(p);p=p*2.03+17.1;a*=.5;}return v;}
- void main(){vec2 q=(gl_FragCoord.xy-C)/R.x;q.y*=1.12;float r=length(q)+.002,a=atan(q.y,q.x);
+ void main(){vec2 q=(gl_FragCoord.xy-C)/R.x;q.y*=1.12;float r0=length(q)+.002,r=r0*(1.+K*K*5.),a=atan(q.y,q.x);
   float tw=a+(2.4+S*5.)*log(r)-T*(.32+S*3.);vec2 d=vec2(cos(tw),sin(tw));
   float z=.28/(r+.04)+T*(.16+S*1.5);
   float w=fb(d*1.6+z*.7);
@@ -5485,25 +5485,28 @@ if(gl){
   col+=vec3(.75,.7,1.)*step(.965,h(c))*smoothstep(.5,0.,length((fract(g)-.5)*vec2(1.6,1.)))*smoothstep(.12,.5,r);
   vec2 e=gl_FragCoord.xy/R*2.-1.;col*=1.-smoothstep(.55,2.,dot(e,e))*.75;
   col=col/(1.+col*.35)*1.15;
-  gl_FragColor=vec4(col*O,1.);}`));
+  float rr=(1.-K*K*K)*2.8,m=1.-smoothstep(rr*.6,rr+.001,r0);if(K>.999)m=0.;float fl=smoothstep(.65,.9,K)*(1.-smoothstep(.9,1.,K));vec3 lum=vec3(.75,.65,1.)*exp(-r0*r0*90.)*fl*2.;gl_FragColor=vec4(col*O*m+lum,clamp(m+lum.b,0.,1.));}`));
  gl.linkProgram(pr);
  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const l=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
-  U={};"R C T O S".split(" ").forEach(k=>U[k]=gl.getUniformLocation(pr,k))}
+  U={};"R C T O S K".split(" ").forEach(k=>U[k]=gl.getUniformLocation(pr,k))}
 }
 const size=()=>{cv.width=innerWidth*.6|0;cv.height=innerHeight*.6|0;gl&&gl.viewport(0,0,cv.width,cv.height)};size();addEventListener("resize",size);
 function draw(now){
  if(!cv.isConnected)return;const st=getComputedStyle(ov);if(st.display==="none"||st.visibility==="hidden")return void setTimeout(()=>requestAnimationFrame(draw),500);
  if(!still)requestAnimationFrame(draw);if(now-last<32)return;last=now;if(!U)return;
  const o=orb(),b=o&&o.getBoundingClientRect(),x=b&&b.width?b.left+b.width/2:innerWidth/2,y=b&&b.width?b.top+b.height/2:innerHeight*.36;
- const s=suckAt?Math.max(0,Math.sin(Math.min(1,(now-suckAt)/1400)*Math.PI)):0;
+ const s=suckAt?Math.min(1,(now-suckAt)/1700)*1.4:0;
  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform2f(U.C,x*cv.width/innerWidth,(innerHeight-y)*cv.height/innerHeight);
- gl.uniform1f(U.T,(now-t0)/1000);gl.uniform1f(U.O,Math.min(1,(now-t0)/1600));gl.uniform1f(U.S,s);gl.drawArrays(gl.TRIANGLES,0,3)}
+ gl.uniform1f(U.T,(now-t0)/1000);gl.uniform1f(U.O,Math.min(1,(now-t0)/1600));gl.uniform1f(U.S,s);gl.uniform1f(U.K,suckAt?Math.min(1,(now-suckAt)/1700):0);gl.drawArrays(gl.TRIANGLES,0,3)}
 requestAnimationFrame(draw);
-window.lxEnd=cb=>{if(still)return cb();suckAt=performance.now();
- const o=orb().getBoundingClientRect();ov.style.transformOrigin=(o.left+o.width/2)+"px "+(o.top+o.height/2)+"px";
- ov.animate([{scale:"1",rotate:"0deg",opacity:1},{scale:"0",rotate:"200deg",opacity:0}],{duration:900,easing:"cubic-bezier(.6,0,.9,.4)",fill:"forwards"});setTimeout(cb,900)};
+window.lxEnd=cb=>{if(still)return cb();suckAt=performance.now();ov.classList.add("lxout");
+ const o=orb().getBoundingClientRect(),x=o.left+o.width/2,y=o.top+o.height/2;
+ [...ov.children].filter(e=>e!==cv).forEach((e,i)=>{const b=e.getBoundingClientRect(),core=e.classList.contains("orb");
+  e.animate([{translate:"0 0",scale:"1",rotate:"0deg",opacity:1,filter:"blur(0)"},{translate:(x-b.left-b.width/2)+"px "+(y-b.top-b.height/2)+"px",scale:"0",rotate:(core?0:i%2?300:-300)+"deg",opacity:0,filter:"blur(5px)"}],{duration:core?500:1000,delay:core?1100:i*60,easing:"cubic-bezier(.55,0,.85,.35)",fill:"forwards"})});
+ if(!U)ov.animate([{opacity:1},{opacity:0}],{duration:1700,fill:"forwards"});setTimeout(cb,1750)};
+
 };
 </script>
 <style>#lxc{width:min(88vw,360px);margin:auto;padding:20px;border-radius:14px;border:1px solid #24466f;background:#0a1426;color:#e8f1ff;text-align:center}#lxc::backdrop{background:#000b}#lxc input{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:10px;border-radius:10px;border:1px solid #24466f;background:#050b18;color:#fff;font:inherit}#lxc div{white-space:pre-line}#lxc button{margin:14px 6px 0;padding:10px 20px;border-radius:10px;border:1px solid #24466f;background:#10233f;color:#e8f1ff;font:inherit}</style>
@@ -5521,5 +5524,7 @@ const later=(m,o,fail)=>{if(ans&&ans.m===m){const v=ans.v;ans=null;return v}
  const t=last;box(m,o).then(v=>{if(v===fail||!t)return;ans={m,v};t.click();ans=null});return fail};
 window.confirm=m=>later(m,{},false);window.prompt=(m,v)=>later(m,{input:1,value:v},null);
 window.lxAsk=m=>window.confirm(m)})();</script>
+<style>body #sysQuit#sysQuit{top:calc(14px + env(safe-area-inset-top,0px))!important;bottom:auto!important;left:auto!important;right:78px!important;padding:8px 12px!important}</style>
+<style>body:not(:has(#ov)):not(:has(#lg)) #lgq{display:none!important}</style>
 </body>
 </html>
