@@ -18,7 +18,7 @@ jobs:
           mkdir -p app/www && cp index.html app/www/ && { cp sw.js app/www/ || true; }
           cd app && npm init -y
           npm i @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7
-          node -e 'const u=process.env.APP_URL,c={appId:"com.leonard.louis",appName:"Louis Core",webDir:"www"};if(u)c.server={url:u};require("fs").writeFileSync("capacitor.config.json",JSON.stringify(c))'
+          node -e 'const u=process.env.APP_URL,c={appId:"com.leonard.louis",appName:"Louis Core",webDir:"www",android:{adjustMarginsForEdgeToEdge:"auto"}};if(u)c.server={url:u};require("fs").writeFileSync("capacitor.config.json",JSON.stringify(c))'
           npx cap add android
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA"/><uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>\n    <application#' $M
