@@ -1753,12 +1753,12 @@ button { border-radius: var(--sl-radius); min-height: 40px; }
       </div>
     </div>
     <div class="slh-card slh-mini">
-      <div class="slh-mini-ico slh-ico-vio">🔥</div>
+      <div class="slh-mini-ico slh-ico-vio"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 2 3 4 1-2 2-5 1-9z"/></svg></div>
       <div class="slh-mini-lbl">Puissance</div>
       <div class="slh-mini-val slh-val-vio" id="slhPow">0</div>
     </div>
     <div class="slh-card slh-mini">
-      <div class="slh-mini-ico slh-ico-cya">💎</div>
+      <div class="slh-mini-ico slh-ico-cya"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l4 6-9 10L3 10zM3 10h18"/></svg></div>
       <div class="slh-mini-lbl">Mana</div>
       <div class="slh-mini-val slh-val-cya" id="slhMana">100 / 100</div>
     </div>
@@ -1771,7 +1771,7 @@ button { border-radius: var(--sl-radius); min-height: 40px; }
         <span id="slhPct">0%</span>
       </div>
       <div class="slh-stat">
-        <span class="slh-stat-ico">🔥</span>
+        <span class="slh-stat-ico"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 2 3 4 1-2 2-5 1-9z"/></svg></span>
         <div>
           <div class="slh-stat-lbl">Série de discipline</div>
           <div class="slh-stat-val" id="slhStreak">0 jour</div>
@@ -1814,7 +1814,7 @@ button { border-radius: var(--sl-radius); min-height: 40px; }
   </div>
 
   <div class="slh-card slh-sug">
-    <div class="slh-sug-head">💡 SUGGESTIONS DE LOUIS</div>
+    <div class="slh-sug-head">SUGGESTIONS DE LOUIS</div>
     <p class="slh-sug-sub">Voici 3 tâches recommandées pour aujourd’hui :</p>
     <div class="slh-sug-list" id="slhSugList">
       <div class="slh-sug-item">
@@ -1869,7 +1869,7 @@ button { border-radius: var(--sl-radius); min-height: 40px; }
  <div class="p"><h2>ATTRIBUTS</h2><div id="at"></div><div class="q" id="pts"></div></div>
  <div class="p"><div class="top"><h2>MISSIONS DU JOUR</h2><span class="xp" id="mc"></span></div><div class="bar" style="margin-bottom:4px"><i id="mpb" style="width:0"></i></div><div class="q" style="text-align:left;margin-bottom:8px">MISSION PRINCIPALE · Devenir la meilleure version de toi-même · <span id="mpp">0</span> % · prochaine actualisation <span id="nx"></span></div><div class="row" style="margin-bottom:6px"><button class="bt" id="qbtn" style="margin:0">📜 Tableau de quête</button><button class="bt" id="vwb" style="margin:0">🗂 Pile</button></div><div id="ml"></div>
   <div class="row" style="margin-top:8px"><input id="nm" placeholder="Nouvelle mission (ex : Lire à 18h30)…"><button id="am">+</button></div>
-  <div class="q" style="margin-top:8px">Valide chaque mission avec une photo preuve (réglable). Toutes les missions accomplies = bonus +100 XP. Une journée ratée coûte −50 XP.</div></div>
+  <div class="q" style="margin-top:8px">Valide chaque mission avec une preuve, texte ou photo, (réglable). Toutes les missions accomplies = bonus +100 XP. Une journée ratée coûte −50 XP.</div></div>
  <div class="p"><h2>OBJECTIFS</h2><div id="go3"></div><div class="q" style="text-align:left">5 validations (missions ou donjons) liées à un objectif = 1 niveau.</div></div><div class="p"><h2>SUIVI DE PROGRESSION</h2><div id="pg"></div></div>
  <div class="p"><h2>COMMANDE PAR GESTES</h2><div class="q" style="text-align:left;line-height:1.7">☝️ mission suivante (ou +10 min dans une alerte)<br>👍 valider · ✋ ignorer · ✌️ tableau de quête<br>Maintiens le signe ~1 s devant la caméra. Valider par geste envoie l’image de la caméra comme preuve : montre ta preuve à l’écran.</div><button class="bt" id="gb">🖐 Activer les gestes (caméra)</button><div class="q" id="gm" style="margin-top:6px"></div></div>
  <div class="p"><h2>PLAN D’ACTION</h2><div class="pl" id="pl"></div></div>
@@ -1894,7 +1894,7 @@ button { border-radius: var(--sl-radius); min-height: 40px; }
  <div class="p"><h2>RÉGLAGES IA</h2><select id="pv" class="adm" style="width:100%;margin-bottom:6px;background:var(--in);color:var(--tx);border:1px solid var(--ln);border-radius:9px;padding:9px"><option value="gemini">IA : Gemini (proxy)</option><option value="deepseek">IA : DeepSeek</option><option value="gemma">IA : Gemma local (APK)</option></select><input id="px" class="adm" placeholder="URL du proxy"><input id="ac" class="adm" placeholder="Code d’accès" style="margin-top:6px"><input id="vp" placeholder="Phrase vocale secrète (optionnel)" style="margin-top:6px"><button class="bt" id="cf">Enregistrer les réglages</button>
  <select id="vs" style="width:100%;margin-top:10px;background:var(--in);color:var(--tx);border:1px solid var(--ln);border-radius:9px;padding:9px"><option value="robot">🤖 Voix : Robot</option><option value="systeme">Voix : Système (grave)</option><option value="naturelle">Voix : Naturelle</option></select><select id="vn" style="width:100%;margin-top:6px;background:var(--in);color:var(--tx);border:1px solid var(--ln);border-radius:9px;padding:9px"></select><div class="row" style="margin-top:6px"><button class="bt" id="vt" style="margin:0">🔊 Tester la voix</button><label style="display:flex;gap:6px;align-items:center;white-space:nowrap"><input type="checkbox" id="sfc" style="width:auto">Sons</label></div>
  <div class="q" style="text-align:left;margin-top:10px">🔔 Son des rappels de mission</div><select id="ns" style="width:100%;margin-top:4px"></select><div class="q" style="text-align:left;margin-top:8px">🔔 Son des alertes du système (rappels, minuteur, urgence)</div><select id="ns2" style="width:100%;margin-top:4px"></select><select id="th" style="width:100%;margin-top:10px;background:var(--in);color:var(--tx);border:1px solid var(--ln);border-radius:9px;padding:9px"><option value="auto">🎨 Couleur : auto (selon ton rang)</option><option value="monarque">Monarque (bleu)</option><option value="ombre">Ombre (violet)</option><option value="sang">Sang (rouge)</option><option value="or">Or (rang S)</option><option value="emeraude">Émeraude</option><option value="glace">Glace (cyan)</option><option value="noir">⚫ Noir (monochrome)</option><option value="noirneon">⚫ Noir néon (bleu)</option><option value="cyber">Mix · Cyber (cyan + magenta)</option><option value="braise">Mix · Braise (rouge + or)</option><option value="aurore">Mix · Aurore (vert + violet)</option></select>
- <label style="display:flex;gap:8px;margin-top:10px;align-items:center"><input type="checkbox" id="pwc" style="width:auto">Preuve photo obligatoire pour valider une mission</label><label style="display:flex;gap:8px;margin-top:6px;align-items:center"><input type="checkbox" id="rmc" style="width:auto">Rappels proactifs de Louis</label><button class="bt" id="nt">🔔 Activer les notifications</button><div class="q" style="margin-top:6px" id="cs"></div></div>
+ <label style="display:flex;gap:8px;margin-top:10px;align-items:center"><input type="checkbox" id="pwc" style="width:auto">Preuve (texte ou photo) obligatoire pour valider une mission</label><label style="display:flex;gap:8px;margin-top:6px;align-items:center"><input type="checkbox" id="rmc" style="width:auto">Rappels proactifs de Louis</label><button class="bt" id="nt">🔔 Activer les notifications</button><div class="q" style="margin-top:6px" id="cs"></div></div>
  <div class="p" id="v31cfg">
   <h2>SYSTÈME · V3.1.0 &amp; MODULES</h2>
   <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0;font-size:13px">
@@ -1958,7 +1958,7 @@ const AG={Louis:["Assistant général","Je suis Louis, ton assistant. "],Codex:[
 const DM=[["Sport (30 min)","san",30],["Anglais C1 : écoute + vocabulaire (1h)","com",50],["Excel avancé : un exercice (1h)","int",50],["Data science : Python / statistiques (1h)","pro",50],["Lire en anglais (30 min)","con",30],["Méditer (15 min)","dis",20]];
 const PL=["Excel avancé : RECHERCHEX, TCD, Power Query","Anglais niveau C1 : 3 000 mots + écoute quotidienne","Data science : Python, pandas, statistiques","Premier projet data : analyser un vrai jeu de données","Apprendre SQL pour la data","Améliorer mon projet LOUIS // CORE","Créer une source de revenus en ligne","Construire ma liberté financière"];
 const QS=["Deviens la meilleure version de toi-même : 3 jours d’affilée, toutes les missions faites.","Excel : crée un tableau croisé dynamique complet à partir de données réelles.","Anglais : apprends 20 mots de niveau C1 et utilise-les dans 5 phrases.","Data science : charge un CSV avec pandas et calcule 3 statistiques.","1 heure sans téléphone : concentration totale."];
-const D={inv:{elx:1,cri:1,pie:0,fra:0},dl:[],dp:null,shl:[],lg:[],ns:"systeme",ns2:"cristal",vw:"pile",ver:0,xp:420,lv:3,at:{dis:15,int:18,pro:12,com:10,san:14,con:11},sk:[2,2,1,1,1,1],pl:[1,1,1,1,0,0,0],day:T(),ms:[],ext:[],bonus:false,jr:{},jd:"",chat:[],ag:"Louis",qd:0,px:"https://louis-proxy-2827.leonardouamouno3.workers.dev",ac:"",hist:[],g:100,fp:0,st:0,ti:[],dn:0,sh:0,au:{},gf:true,tm:{},fr:{},pz:{},ig:{},hs:{},gs:false,cr:[],tk:0,fa:0,sx:[0,0,0,0,0,0],sq:"",pw:true,rm:true,q:[],rp:[],nt:[],sp:[{n:"1h de jeu vidéo",c:50},{n:"Un bon repas",c:100},{n:"Soirée film",c:80}]};
+const D={inv:{elx:1,cri:1,pie:0,fra:0},dl:[],dp:null,shl:[],lg:[],ns:"systeme",ns2:"cristal",vw:"pile",ver:0,xp:0,lv:1,at:{dis:15,int:18,pro:12,com:10,san:14,con:11},sk:[2,2,1,1,1,1],pl:[1,1,1,1,0,0,0],day:T(),ms:[],ext:[],bonus:false,jr:{},jd:"",chat:[],ag:"Louis",qd:0,px:"https://louis-proxy-2827.leonardouamouno3.workers.dev",ac:"",hist:[],g:100,fp:0,st:0,ti:[],dn:0,sh:0,au:{},gf:true,tm:{},fr:{},pz:{},ig:{},hs:{},gs:false,cr:[],tk:0,fa:0,sx:[0,0,0,0,0,0],sq:"",pw:true,rm:true,q:[],rp:[],nt:[],sp:[{n:"1h de jeu vidéo",c:50},{n:"Un bon repas",c:100},{n:"Soirée film",c:80}]};
 const KEY=localStorage.getItem("louis_cur")||"louis";let S=D;try{S=Object.assign({},D,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 try{S=JSON.parse(JSON.stringify(S).split("lisa-proxy-2728").join("louis-proxy-2827"))}catch(e){}
 const sv=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -1979,7 +1979,8 @@ function draw(){theme();mk();chk();draw2();$("lv").textContent=S.lv;$("rk").text
  $("ag").innerHTML=Object.keys(AG).map(k=>`<button data-g="${k}" class="${S.ag===k?"a":""}"><b>${k.toUpperCase()}</b><small>${AG[k][0]}</small><br><small>● Nv.${1+((S.au[k]||0)/5|0)} · ${S.au[k]||0} ordres</small></button>`).join("");
  $("agn").textContent=S.ag;$("qs").textContent=QS[S.qd%QS.length];$("jt").value=S.jd}
 $("ml").onclick=e=>{if(e.target.closest("[data-nx]")){snd("tick");return next()}const b=e.target.closest("[data-m]");if(b)tryDone(+b.dataset.m)};
-function tryDone(i){const m=S.ms[i];if(!m||m.d)return;if(S.qa!==T())return board();if(S.pw){PI=i;return $("pf").click()}ok(m)}
+function lxProof(i){const m=S.ms[i];if(!m||m.d)return;document.getElementById("lxpr")?.remove();const d=document.createElement("div");d.id="lxpr";d.className="ob";d.style.cssText="position:fixed;inset:0;z-index:9999;background:#0a1426;overflow:auto;padding:24px 16px";d.innerHTML='<h2>Ta preuve</h2><p></p><textarea style="width:100%;min-height:140px" placeholder="Écris ce que tu as fait (15 caractères min.)"></textarea><p></p><button>Valider le texte</button><button>Ajouter une photo</button><button>Fermer</button>';const p=d.querySelectorAll("p"),b=d.querySelectorAll("button");p[0].textContent=m.t;b.forEach(x=>x.style.cssText="min-height:44px;margin:4px");b[0].onclick=()=>{if(d.querySelector("textarea").value.trim().length<15)return p[1].textContent="Texte trop court (15 caractères min.).";d.remove();ok(m)};b[1].onclick=()=>{d.remove();PI=i;$("pf").click()};b[2].onclick=()=>d.remove();document.body.appendChild(d)}
+function tryDone(i){const m=S.ms[i];if(!m||m.d)return;if(S.qa!==T())return board();if(S.pw)return lxProof(i);ok(m)}
 function topI(){return S.ms[SEL]&&!S.ms[SEL].d?SEL:S.ms.findIndex(m=>!m.d)}
 function next(){const u=S.ms.map((m,i)=>i).filter(i=>!S.ms[i].d);if(u.length<2)return;SEL=u[(u.indexOf(topI())+1)%u.length];draw()}
 $("am").onclick=()=>{const v=$("nm").value.trim();if(!v)return;const p=ptime(v);addTask(p.t,p.h);$("nm").value=""};
@@ -2071,7 +2072,7 @@ function draw2(){prg();nsched();$("hs").textContent="💰 "+S.g+" Or · 🔥 Sé
  $("pts").textContent=S.fp>0?"Points libres : "+S.fp+" (touche + pour les répartir)":"Chaque niveau = 5 points libres + 100 Or.";
  $("sp").innerHTML=S.sp.map((x,i)=>`<div class="m"><div><span>${x.n}</span></div><button data-b="${i}" ${S.g<x.c?"disabled style='opacity:.4'":""}>💰 ${x.c}</button><button data-x="${i}" style="padding:4px 8px">✕</button></div>`).join("");
  $("ft").textContent=S.fa|0;$("fb").style.width=S.fa+"%";$("ck").textContent="Coût : "+CC+" Or par cours · Tickets : "+S.tk+" (1 par changement de rang)";
- const sg=S.cr.length+(S.cr[0]?S.cr[0].t:"");if(sg!==CRS){CRS=sg;$("cr").innerHTML=S.cr.map((c,i)=>`<details ${i?"":"open"}><summary>${esc(c.t)} · ${c.d}</summary><div class="crs">${esc(c.x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}</div><button data-r="${i}">🔊 Écouter</button></details>`).join("")}
+ const sg=S.cr.length+(S.cr[0]?S.cr[0].t:"");if(sg!==CRS){CRS=sg;$("cr").innerHTML=S.cr.map((c,i)=>`<details ${i?"":"open"}><summary>${esc(c.t)} · ${c.d}</summary><div class="crs">${esc(c.x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}</div><button data-r="${i}">Écouter</button></details>`).join("")}
  $("ti").innerHTML=TI.map(t=>{const o=S.ti.includes(t[0]);return `<div class="m" style="opacity:${o?1:.45}"><div><span>${t[0]}</span><small>${t[1]}</small></div><span class="xp">${o?"✓":"🔒"}</span></div>`}).join("")}
 $("at").onclick=e=>{const b=e.target.closest("[data-a]");if(b&&S.fp>0){S.fp--;S.at[b.dataset.a]++;sv();draw()}};
 $("sp").onclick=e=>{const b=e.target.closest("[data-b]"),x=e.target.closest("[data-x]");if(b){const it=S.sp[b.dataset.b];if(S.g>=it.c){S.g-=it.c;sv();draw();toast("🎁 Récompense débloquée : "+it.n);say("Récompense débloquée. Profite, Leonard.")}}else if(x){S.sp.splice(x.dataset.x,1);sv();draw()}};
@@ -2197,7 +2198,7 @@ async function sendProof(m,img,th){m.p=th;if(S.pv==="gemma"){ok(m);return toast(
  S.q.push({t:m.t,day:S.day,x:m.x,img});m.v=1;ok(m);toast("📴 Hors ligne : preuve en attente de vérification")}
 function validate(m,tap){if(!m||m.d)return;if(S.qa!==T())return board();if(!S.pw)return ok(m);const v=$("vid");
  if(CAM&&v.videoWidth){const c=document.createElement("canvas"),k=Math.min(1,640/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext("2d").drawImage(v,0,0,c.width,c.height);const t=document.createElement("canvas");t.width=160;t.height=Math.round(160*c.height/c.width);t.getContext("2d").drawImage(c,0,0,t.width,t.height);toast("📸 Preuve capturée par la caméra");return sendProof(m,c.toDataURL("image/jpeg",.7),t.toDataURL("image/jpeg",.7))}
- if(tap){PI=S.ms.indexOf(m);return $("pf").click()}toast("Active les gestes (caméra) ou touche la mission pour la photo")}
+ if(tap)return lxProof(S.ms.indexOf(m));toast("Active les gestes (caméra) ou touche la mission pour la photo")}
 function apAct(a){const m=AP;if(!m)return;clearTimeout(APT);const d=$("ap");if(d)d.remove();AP=null;
  if(a==="v")validate(m,true);else if(a==="p"){S.pz[tkey(m)]=Date.now()+600000;sv();toast("⏰ Rappel dans 10 minutes");say("Rappel dans dix minutes")}else{S.ig[tkey(m)]=1;sv();toast("Rappel ignoré pour aujourd’hui");draw()}}
 function alertTask(m,again){if(AP)return;AP=m;snd("open");nsound(1);const msg=(again?"Rappel. ":"Mission programmée. ")+m.t;say(msg);ntf(msg);
@@ -2294,6 +2295,7 @@ function lg(){if($("lg"))return;const first=!AU.users.length,d=document.createEl
   if(first){const n=$("ln").value.trim();if(!n)return e.textContent="Nom requis";if(p.length<6)return e.textContent="Mot de passe trop court (6 min.)";if(p!==$("lq").value)return e.textContent="Les mots de passe diffèrent";
    const salt=rid(),u={id:rid(),name:n,role:"admin",salt,hash:await hsh(p,salt)};AU.users.push(u);alog("Compte admin créé : "+n);asv();return enter(u)}
   const u=await fu($("lu")?$("lu").value:"");
+  if(u.hash==="x"&&!u.srv){e.textContent=!u.name?"Entre ton nom.":u.off?"Serveur injoignable : vérifie ta connexion puis réessaie.":"Nom introuvable. Vérifie l’orthographe ou contacte l’administrateur.";return}
   if(AU.until&&Date.now()<AU.until){const t=()=>{const r=Math.ceil((AU.until-Date.now())/1000);if(r<=0){clearInterval(window._lkT);e.textContent="Tu peux réessayer.";return}e.textContent="Trop d’essais : attends "+r+" s"};clearInterval(window._lkT);t();window._lkT=setInterval(t,1000);return}
   if(AU.until&&Date.now()>=AU.until){AU.until=0;AU.fails=0;asv()}
   window._vErr=0;
@@ -2455,14 +2457,14 @@ window.onboard=()=>{if(!ME||$("ob"))return;OB["Autre"]=OB["Autre"]||[["Ma tâche
  const oldVs=S.vs;let s=0;const pr=window.__pre,G=pr?[...pr.G]:[...(S.mygo||[])],K=pr?[...pr.K]:[...(S.myk||[])],P=pr?pr.P.map(x=>({...x})):(S.dm||[]).map(x=>({t:x[0],a:x[1],x:x[2],h:x[3]||""}));
  const sug=()=>Object.values(OB).flat().map(z=>z[0]),sks=()=>Object.values(SKS).flat();
  const C=P.filter(p=>!sug().includes(p.t)),CS=K.filter(k=>!sks().includes(k));
- const R=()=>{const dots=`<div class="dots">${[0,1,2,3].map(i=>`<i class="${i<=s?"on":""}"></i>`).join("")}</div>`,
-  hd=`<div class="row" style="justify-content:space-between">${s?'<button data-n="-1">← Retour</button>':"<span></span>"}<button data-q="1">✕ Quitter</button></div>`,
+ const R=()=>{const dots=`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<=s+1?"on":""}"></i>`).join("")}</div>`,
+  hd=`<div class="row" style="justify-content:space-between">${s?'<button data-n="-1">← Retour</button>':`<span class="obstep">Étape ${s+2} sur 5</span>`}<button data-q="1">Plus tard</button></div>`,
   er='<div class="q" id="oe" style="color:#ff9a9a;min-height:14px"></div>',
-  ft=`<div class="row"><button data-a="1">↺ Annuler</button><button class="bt" data-n="${s===3?"go":"1"}" style="margin:0">${s===3?"⚡ Lancer":"Continuer →"}</button></div>`;let b="";
+  ft=`<div class="row"><button data-a="1">Effacer</button><button class="bt" data-n="${s===3?"go":"1"}" style="margin:0">${s===3?"Lancer mon système":"Continuer →"}</button></div>`;let b="";
   if(s===0)b=`<h1>${S.ob?"MODIFIER TA CONFIGURATION":"BIENVENUE, "+esc(ME.name.toUpperCase())}<small>CONFIGURONS TON SYSTÈME</small></h1><div class="q" style="text-align:left">Quels sont tes objectifs ? (plusieurs choix possibles)</div><div class="ch">${Object.keys(OB).map(g=>`<button data-g="${g}" class="${G.includes(g)?"on":""}">${g}</button>`).join("")}</div>`;
   else if(s===1){const all=[...G.flatMap(g=>OB[g]).map(([t,a,x])=>({t,a,x})),...C].filter((p,i,a)=>a.findIndex(q=>q.t===p.t)===i);d._all=all;b=`<h2>TES TÂCHES QUOTIDIENNES</h2><div class="q" style="text-align:left">Choisis de 1 à 8 tâches. Ajoute les tiennes, avec une heure si tu veux.</div><div class="ch">${all.map((p,i)=>`<button data-t="${i}" class="${P.some(x=>x.t===p.t)?"on":""}">${esc(p.t)}</button>`).join("")}</div><div class="row"><input id="oi" placeholder="Ex : Lire à 18h30" maxlength="60"><button data-c="1">+</button></div>`}
   else if(s===2){const all=[...new Set([...G.flatMap(g=>SKS[g]||[]),...CS])];d._ks=all;b=`<h2>TES COMPÉTENCES</h2><div class="q" style="text-align:left">Que veux-tu développer ? (1 à 5)</div><div class="ch">${all.map((k,i)=>`<button data-k="${i}" class="${K.includes(k)?"on":""}">${esc(k)}</button>`).join("")}</div><div class="row"><input id="ok" placeholder="Ex : Piano, Comptabilité…" maxlength="30"><button data-ck="1">+</button></div>`}
-  else b=`<h2>VOIX DE TON ASSISTANT</h2><div class="q" style="text-align:left">Choisis la voix de Louis. La voix doit être activée (🔊) dans l’onglet Louis pour l’entendre.</div><div class="ch">${[["robot","🤖 Robot"],["systeme","Système (grave)"],["naturelle","Naturelle"]].map(([v,l])=>`<button data-v="${v}" class="${(S.vs||"robot")===v?"on":""}">${l}</button>`).join("")}</div><button data-l="1">🔊 Écouter</button><div class="q">Récapitulatif : ${P.length} tâche(s) · ${K.length} compétence(s)</div>`;
+  else b=`<h2>VOIX DE TON ASSISTANT</h2><div class="q" style="text-align:left">Choisis la voix de Louis. La voix doit être activée (🔊) dans l’onglet Louis pour l’entendre.</div><div class="ch">${[["robot","Robot"],["systeme","Système (grave)"],["naturelle","Naturelle"]].map(([v,l])=>`<button data-v="${v}" class="${(S.vs||"robot")===v?"on":""}">${l}</button>`).join("")}</div><button data-l="1">Écouter</button><div class="q">Récapitulatif : ${P.length} tâche(s) · ${K.length} compétence(s)</div>`;
   d.innerHTML=dots+hd+b+er+ft};
  const err=t=>{const e=$("oe");if(e)e.textContent=t};
  const shut=()=>{S.vs=oldVs;$("vs").value=oldVs||"robot";try{sessionStorage.setItem("louis_obq","1")}catch(x){}d.remove()};
@@ -2478,7 +2480,7 @@ window.onboard=()=>{if(!ME||$("ob"))return;OB["Autre"]=OB["Autre"]||[["Ma tâche
   else if(k.l){if(!$("vo").checked)toast("Active la voix 🔊 dans l’onglet Louis");say("Je suis Louis, ton assistant, "+ME.name+".")}
   else if(k.n==="1"){if(s===0){if(!G.length)return err("Choisis au moins un objectif.");if(!P.length)G.forEach(g=>{const f=OB[g][0];if(P.length<8&&!P.some(x=>x.t===f[0]))P.push({t:f[0],a:f[1],x:f[2],h:""})})}else if(s===1&&!P.length)return err("Choisis au moins une tâche.");else if(s===2&&!K.length)return err("Choisis au moins une compétence.");s++;R()}
   else if(k.n==="-1"){s--;R()}
-  else if(k.n==="go"){S.dm=P.map(p=>[p.t,p.a,p.x,p.h||""]);S.tm=S.tm||{};P.forEach(p=>{if(p.h)S.tm[p.t]=p.h});S.mygo=G;S.myk=K;if(window.__prx){S.myp=window.__prx.p;S.eng=window.__prx.eng;window.__prx=null}S.ext=[];S.ms=[];S.ob=Date.now();S.sk=S.sk||[];applyDM();while(S.sk.length<SK.length)S.sk.push(0);sv();try{sessionStorage.removeItem("louis_obq")}catch(x){}d.remove();draw();snd("lv");burst(innerWidth/2,innerHeight/2);toast("⚡ Ton système est prêt")}};
+  else if(k.n==="go"){S.dm=P.map(p=>[p.t,p.a,p.x,p.h||""]);S.tm=S.tm||{};P.forEach(p=>{if(p.h)S.tm[p.t]=p.h});S.mygo=G;S.myk=K;if(window.__prx){S.myp=window.__prx.p;S.eng=window.__prx.eng;window.__prx=null}S.ext=[];S.ms=[];S.ob=Date.now();setTimeout(()=>window.lxSetup&&!S.parc?.on&&lxSetup(),900);S.sk=S.sk||[];applyDM();while(S.sk.length<SK.length)S.sk.push(0);sv();try{sessionStorage.removeItem("louis_obq")}catch(x){}d.remove();draw();snd("lv");burst(innerWidth/2,innerHeight/2);toast("⚡ Ton système est prêt")}};
  R()};
 /* Accès temporaires */
 const DUR=[[0,"∞ Illimité"],[12e4,"2 min (test)"],[36e5,"1 heure"],[864e5,"24 heures"],[6048e5,"7 jours"],[2592e6,"30 jours"]];let WARN=0;
@@ -2495,15 +2497,15 @@ function acc(){if(!ME||ME.role!=="admin")return;const a=$("ad");if(!a)return;con
  ${sg.length?'<button class="bt" data-sc="1">📋 Copier toutes les suggestions</button>':""}<h2 style="margin-top:12px">SERVEUR CLOUDFLARE</h2><input id="stk" type="password" placeholder="Jeton admin (ADMIN_TOKEN)" value="${esc(AU.cfg.tok||"")}"><button class="bt" data-sv="1">🔄 Synchroniser suggestions et accès</button><h2 style="margin-top:12px">ONBOARDING</h2><button class="bt" data-ob="1">🔁 Refaire mon onboarding</button></div>`)}
 function pushAcc(u){if(!S.px||!AU.cfg.tok)return;fetch(S.px+"/access",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+AU.cfg.tok},body:JSON.stringify({id:u.id,exp:u.exp||0})}).catch(()=>{})}
 async function syncSrv(){AU.cfg.tok=(($("stk")||{}).value||"").trim();asv();if(!S.px)return toast("Serveur non configuré");
- try{const r=await fetch(S.px+"/suggestions",{headers:{Authorization:"Bearer "+AU.cfg.tok}});if(r.status===401)return toast("Jeton refusé");const l=await r.json();AU.sug=AU.sug||[];let n=0;l.forEach(x=>{if(!AU.sug.some(y=>y.id===x.id)){AU.sug.push(x);n++}});AU.sug.sort((a,b)=>b.t-a.t);AU.sug=AU.sug.slice(0,100);asv();await pushUsers();acc();toast(n+" nouvelle(s) suggestion(s) · accès synchronisés")}catch(e){toast("Serveur injoignable")}}
-async function pushUsers(){if(!S.px||!AU.cfg.tok)return false;const us=AU.users.filter(x=>x.role!=="admin"&&x.hash).map(x=>({id:x.id,name:x.name,salt:x.salt,hash:x.hash,exp:x.exp||0,pwt:x.pwt||0,mode:x.mode||""}));try{const r=await fetch(S.px+"/auth/sync",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+AU.cfg.tok},body:JSON.stringify({users:us,del:AU.del||[]})});if(r.ok){AU.del=[];AU.users.forEach(x=>{if(x.role!=="admin"&&x.hash)x.srv=1});asv()}return r.ok}catch(e){return false}}
-window.autoPush=(()=>{let t;return()=>{clearTimeout(t);t=setTimeout(pushUsers,800)}})();
+ try{const r=await fetch(S.px+"/suggestions",{headers:{Authorization:"Bearer "+AU.cfg.tok}});if(r.status===401)return toast("Jeton refusé");const l=await r.json();AU.sug=AU.sug||[];let n=0;l.forEach(x=>{if(!AU.sug.some(y=>y.id===x.id)){AU.sug.push(x);n++}});AU.sug.sort((a,b)=>b.t-a.t);AU.sug=AU.sug.slice(0,100);asv();const ok=await pushUsers();acc();const P=window.lxPush||{};toast(n+" nouvelle(s) suggestion(s) · "+(ok?P.n+" compte(s) joueur envoyé(s)":"ÉCHEC : comptes NON envoyés"+(P.st?" (erreur "+P.st+")":" (serveur injoignable ou jeton absent)")))}catch(e){toast("Serveur injoignable")}}
+async function pushUsers(){if(!S.px||!AU.cfg.tok)return false;const us=AU.users.filter(x=>x.role!=="admin"&&x.hash).map(x=>({id:x.id,name:x.name,salt:x.salt,hash:x.hash,exp:x.exp||0,pwt:x.pwt||0,mode:x.mode||""}));try{const r=await fetch(S.px+"/auth/sync",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+AU.cfg.tok},body:JSON.stringify({users:us,del:AU.del||[]})});window.lxPush={n:us.length,st:r.status};if(r.ok){AU.del=[];AU.users.forEach(x=>{if(x.role!=="admin"&&x.hash)x.srv=1});asv()}return r.ok}catch(e){window.lxPush={n:us.length,st:0};return false}}
+window.autoPush=(()=>{let t;return()=>{clearTimeout(t);t=setTimeout(async()=>{window.lxPush=null;if(!await pushUsers()&&window.lxPush)toast("Comptes joueurs NON envoyés au serveur"+(window.lxPush.st?" (erreur "+window.lxPush.st+")":""))},800)}})();
 window.vfy=async function(u,p){const h=await hsh(p,u.salt);if(!u.srv)return h===u.hash;const el=$("le");
  try{const r=await fetch(S.px+"/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:u.id,hash:h}),signal:AbortSignal.timeout(6000)}),j=await r.json();if(j.expired){u.exp=j.exp;return true}if(!r.ok||!j.token){if(r.status===429){window._vErr=1;if(el)el.textContent="Trop d’essais : réessaie dans 5 min"}return false}u.exp=j.exp||0;window.TOK=j.token;try{sessionStorage.setItem("louis_tok",j.token)}catch(x){}return true}catch(e){window._vErr=1;if(el)el.textContent="Serveur injoignable : connexion impossible";return false}};
 window.pullUsers=async function(){if(!S.px||ME)return;try{const l=await(await fetch(S.px+"/auth/users",{signal:AbortSignal.timeout(5000)})).json();if(!Array.isArray(l))return;let ch=0;l.forEach(x=>{const u=AU.users.find(y=>y.id===x.id);if(!u){AU.users.push({id:x.id,name:x.name,role:"joueur",salt:x.salt,hash:"",srv:1,exp:x.exp||0});ch=1}else if(u.role!=="admin"){u.srv=1;u.name=x.name;u.salt=x.salt;u.exp=x.exp||0}});AU.users=AU.users.filter(u=>u.role==="admin"||!u.srv||l.some(x=>x.id===u.id));asv();if(ch&&$("lg")){$("lg").remove();lg()}}catch(e){}};
 window.fu=async function(n){n=(n||"").trim();const k=n.toLowerCase(),u=AU.users.find(x=>x.name.toLowerCase()===k),dm={id:"",name:n,role:"joueur",salt:"0000000000000000",hash:"x"};if(u)return u;if(!n)return dm;
- try{const j=await(await fetch(S.px+"/auth/salt",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n}),signal:AbortSignal.timeout(5000)})).json();return j.salt?{id:"",name:n,role:"joueur",salt:j.salt,srv:1,_new:1,hash:""}:dm}catch(e){return dm}};
-const reg=u=>{if(u._new){delete u._new;if(!AU.users.some(x=>x.id===u.id))AU.users.push(u);asv()}return true};
+ try{const j=await(await fetch(S.px+"/auth/salt",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n}),signal:AbortSignal.timeout(5000)})).json();return j.salt?{id:"",name:n,role:"joueur",salt:j.salt,srv:1,_new:1,hash:""}:dm}catch(e){return{...dm,off:1}}};
+const reg=u=>{if(u._new){delete u._new;const i=AU.users.findIndex(x=>x.id===u.id);if(i<0)AU.users.push(u);else if(AU.users[i].role!=="admin")AU.users[i]=u;asv()}return true};
 window.vfy=async function(u,p){const h=await hsh(p,u.salt);if(!u.srv)return h===u.hash;const el=$("le");
  try{const r=await fetch(S.px+"/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:u.name,hash:h}),signal:AbortSignal.timeout(6000)}),j=await r.json();if(j.expired){u.exp=j.exp;return true}if(!r.ok||!j.token){if(r.status===429){window._vErr=1;if(el)el.textContent="Trop d’essais : réessaie dans 5 min"}return false}u.exp=j.exp||0;u.id=j.id;if(j.mode)u.mode=j.mode;window.TOK=j.token;try{sessionStorage.setItem("louis_tok",j.token)}catch(x){}return reg(u)}catch(e){window._vErr=1;if(el)el.textContent="Serveur injoignable : connexion impossible";return false}};
 window.pullUsers=async function(){};
@@ -2658,7 +2660,7 @@ window.TOK=window.TOK||(()=>{try{return sessionStorage.getItem("louis_tok")||""}
  window.__ob0=window.onboard;
  window.onboard=()=>{if(!ME||$("ob")||$("obp"))return;const d=document.createElement("div");d.id="obp";d.className="ob";document.body.appendChild(d);
   const sel=new Set(S.myp||[]),EN="Apprenant d’anglais",foc=new Set((S.eng&&S.eng.fk)||["oral","vocabulaire"]);let lvl=(S.eng&&S.eng.lvl)||"B1",mn=(S.eng&&S.eng.min)||30;
-  const R=()=>{d.innerHTML=`<div class="row" style="justify-content:space-between"><span></span><button data-q="1">✕ Quitter</button></div><h1>TON PROFIL<small>QUI ES-TU ?</small></h1><div class="q" style="text-align:left">Choisis un ou plusieurs profils. Tu pourras les modifier à tout moment.</div><div class="ch">${Object.keys(PR).map(p=>`<button data-p="${p}" class="${sel.has(p)?"on":""}">${p}</button>`).join("")}</div>`+(sel.has(EN)?`<h2>TON ANGLAIS</h2><div class="q" style="text-align:left">Niveau actuel</div><div class="ch">${["A1","A2","B1","B2","C1","C2"].map(l=>`<button data-l="${l}" class="${lvl===l?"on":""}">${l}</button>`).join("")}</div><div class="q" style="text-align:left">Temps par jour</div><div class="ch">${[15,30,45,60].map(m=>`<button data-m="${m}" class="${mn===m?"on":""}">${m} min</button>`).join("")}</div><div class="q" style="text-align:left">Ce que tu veux travailler</div><div class="ch">${FOC.map(([k,l])=>`<button data-f="${k}" class="${foc.has(k)?"on":""}">${l}</button>`).join("")}</div>`:"")+`<div class="q" id="pe" style="color:#ff9a9a;min-height:14px"></div><button class="bt" data-c="1">Continuer →</button>`};
+  const R=()=>{d.innerHTML=`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<=0?"on":""}"></i>`).join("")}</div><div class="row" style="justify-content:space-between"><span class="obstep">Étape 1 sur 5</span><button data-q="1">Plus tard</button></div><h1>TON PROFIL<small>QUI ES-TU ?</small></h1><div class="q" style="text-align:left">Choisis un ou plusieurs profils. Tu pourras les modifier à tout moment.</div><div class="ch">${Object.keys(PR).map(p=>`<button data-p="${p}" class="${sel.has(p)?"on":""}">${p}</button>`).join("")}</div>`+(sel.has(EN)?`<h2>TON ANGLAIS</h2><div class="q" style="text-align:left">Niveau actuel</div><div class="ch">${["A1","A2","B1","B2","C1","C2"].map(l=>`<button data-l="${l}" class="${lvl===l?"on":""}">${l}</button>`).join("")}</div><div class="q" style="text-align:left">Temps par jour</div><div class="ch">${[15,30,45,60].map(m=>`<button data-m="${m}" class="${mn===m?"on":""}">${m} min</button>`).join("")}</div><div class="q" style="text-align:left">Ce que tu veux travailler</div><div class="ch">${FOC.map(([k,l])=>`<button data-f="${k}" class="${foc.has(k)?"on":""}">${l}</button>`).join("")}</div>`:"")+`<div class="q" id="pe" style="color:#ff9a9a;min-height:14px"></div><button class="bt" data-c="1">Continuer →</button>`};
   d.onclick=e=>{const b=e.target.closest("button");if(!b)return;snd("tick");const k=b.dataset;
    if(k.q){if(confirm("Quitter la configuration ? Rien ne sera enregistré.")){try{sessionStorage.setItem("louis_obq","1")}catch(x){}d.remove()}return}
    if(k.p){sel.has(k.p)?sel.delete(k.p):sel.add(k.p);R()}else if(k.l){lvl=k.l;R()}else if(k.m){mn=+k.m;R()}else if(k.f){if(foc.has(k.f))foc.delete(k.f);else if(foc.size<3)foc.add(k.f);R()}
@@ -3144,20 +3146,18 @@ function waitUI(){const d=document.createElement("div");d.id="lg";
  h.onpointerdown=()=>{lp=setTimeout(()=>{SETUP=true;d.remove();lg()},3000)};h.onpointerup=h.onpointerleave=()=>clearTimeout(lp);
  const go=async()=>{$("le").textContent="Chargement de la liste des joueurs…";await pullUsers();if(AU.users.length){d.remove();lg()}else $("le").textContent="Aucun joueur trouvé. Vérifie ta connexion ou demande à l’administrateur."};
  $("lr").onclick=go;setTimeout(go,50)}
-lg=function(){if($("lg"))return;if(!AU.users.length&&!SETUP)return waitUI();_lg();
+lg=function(){if($("lg"))return;const tmp=!AU.users.length&&!SETUP?{id:"_tmp",name:"\u0001",role:"joueur",salt:"00",hash:"x"}:null;if(tmp)AU.users.push(tmp);_lg();if(tmp)AU.users.splice(AU.users.indexOf(tmp),1);
  const inp=$("lu");if(!inp)return;inp.placeholder="Ton nom";inp.value="";inp.autocomplete="off";inp.removeAttribute("list");
- const ob=$("lb").onclick;$("lb").onclick=()=>{const n=inp.value.trim().toLowerCase();if(!n){setTimeout(()=>{$("le").textContent="Saisis ton nom."},0);return}
-  const u=AU.users.find(u=>String(u.name).trim().toLowerCase()===n);if(!u){setTimeout(()=>{$("le").textContent="Nom introuvable. Vérifie l’orthographe ou contacte l’administrateur."},0);return}inp.value=u.name;ob()};
  const pw=$("lp");if(pw)pw.onkeydown=e=>{if(e.key==="Enter")$("lb").click()}};
-window.pullUsers=async function(){if(!S.px||ME)return;
- try{const l=await(await fetch(S.px+"/auth/users",{signal:AbortSignal.timeout(5000)})).json();if(!Array.isArray(l))return;let ch=0;
+window.pullUsers=async function(){if(!S.px||ME||!AU.cfg.tok)return; /* liste réservée à l’admin */
+ try{const l=await(await fetch(S.px+"/auth/users",{headers:{Authorization:"Bearer "+AU.cfg.tok},signal:AbortSignal.timeout(5000)})).json();if(!Array.isArray(l))return;let ch=0;
   l.forEach(x=>{const u=AU.users.find(y=>y.id===x.id||(y.role!=="admin"&&y.name===x.name));
    if(!u){AU.users.push({id:x.id,name:x.name,role:"joueur",salt:x.salt,hash:"",srv:1,exp:x.exp||0});ch=1}
    else if(u.role!=="admin"){u.id=x.id||u.id;u.srv=1;u.name=x.name;if(x.salt)u.salt=x.salt;u.exp=x.exp||0}});
   AU.users=AU.users.filter(u=>u.role==="admin"||!u.srv||l.some(x=>x.id===u.id||x.name===u.name));asv();
   const d=$("lg");if(d&&ch&&d.querySelector("#lu")){d.remove();lg()}}catch(e){}};
 const _fu=fu;window.fu=fu=async function(n){n=(n||"").trim();const u=AU.users.find(x=>x.name.toLowerCase()===n.toLowerCase());
- if(u&&u.srv&&!u.salt){try{const j=await(await fetch(S.px+"/auth/salt",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n}),signal:AbortSignal.timeout(5000)})).json();if(j.salt){u.salt=j.salt;asv()}}catch(e){}}
+ if(u&&u.role!=="admin"&&u.srv){ /* sel à jour pour ce seul nom */try{const j=await(await fetch(S.px+"/auth/salt",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n}),signal:AbortSignal.timeout(5000)})).json();if(j.salt){u.salt=j.salt;asv()}}catch(e){}}
  return _fu(n)};
 /* 2. Personnalisation : jamais les objectifs de Leonard pour un joueur */
 const GEN=[["Priorité n°1 de la journée","dis",40,""],["Bouger 20 minutes","san",30,""],["Apprendre quelque chose de nouveau (20 min)","int",30,""],["Écrire 3 lignes dans mon journal","com",20,""]];
@@ -3187,7 +3187,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("nav button[data-
 function logout(){try{sessionStorage.removeItem("louis_ses")}catch(e){}try{gStop()}catch(e){}ME=null;try{history.replaceState(null,"",location.pathname)}catch(e){}lg()}
 function btns(){const add=(host,id)=>{if(!host||$(id))return;const d=document.createElement("div");d.className="p";d.id=id;d.innerHTML='<h2>SESSION</h2><div class="row"><button class="bt" data-bk="1" style="margin:0">← Retour à l’accueil</button><button class="bt" data-lo="1" style="margin:0">Quitter</button></div>';host.appendChild(d);
   d.onclick=e=>{if(e.target.closest("[data-bk]")){const b=document.querySelector('nav [data-t="0"]');b&&b.click()}else if(e.target.closest("[data-lo]")){if(confirm("Te déconnecter ?"))logout()}}};
- add(isP()?$("s6"):$("s3"),"sesp")}
+ add(isP()?$("s6"):$("s5"),"sesp")}
 const _e=enter;enter=function(u){_e(u);setTimeout(()=>{neutral();ident();btns();route()},600)};
 if(ME){setTimeout(()=>{neutral();ident();btns();route()},200)}
 window.pullUsers();
@@ -3311,8 +3311,8 @@ function jw(all,force,title){if(!force&&(S.jw===false||document.hidden||($("vo")
  if(CL.length&&!all&&!(S.ui&&S.ui.lang==="en")){try{const a=new Audio("voix/"+encodeURIComponent(CL[Math.random()*CL.length|0]));a.onerror=()=>tts(t);const p=a.play();if(p&&p.catch)p.catch(()=>tts(t));return}catch(e){}}
  tts(t)}
 const _ok3=ok;ok=function(m){_ok3(m);setTimeout(()=>jw(S.ms.every(x=>x.d),false,m&&m.t),700)};
-$("vt").closest(".row").insertAdjacentHTML("afterend",'<div class="row" style="margin-top:6px"><label style="display:flex;gap:6px;align-items:center;flex:1"><input type="checkbox" id="jwc" style="width:auto"> 🗡 Voix de Jin-Woo : une phrase après chaque tâche</label><button class="bt" id="jwt" style="margin:0">▶ Tester</button></div>');
-$("jwc").checked=S.jw!==false;$("jwc").onchange=()=>{S.jw=$("jwc").checked;sv()};$("jwt").onclick=()=>{lt=0;jw(false,true)};
+const vr=$("vt")&&$("vt").closest(".row");if(vr){vr.insertAdjacentHTML("afterend",'<div class="row" style="margin-top:6px"><label style="display:flex;gap:6px;align-items:center;flex:1"><input type="checkbox" id="jwc" style="width:auto"> 🗡 Voix de Jin-Woo : une phrase après chaque tâche</label><button class="bt" id="jwt" style="margin:0">▶ Tester</button></div>');
+$("jwc").checked=S.jw!==false;$("jwc").onchange=()=>{S.jw=$("jwc").checked;sv()};$("jwt").onclick=()=>{lt=0;jw(false,true)};}
 })();
 
 /* --- module 15 --- */
@@ -3604,8 +3604,8 @@ const d=document.createElement("details");d.id="z10lx";
 d.innerHTML=`<summary>🗣 Prononciation des noms</summary><div class="q" style="text-align:left;margin-top:6px">Une ligne par mot : <b>mot = comment le dire</b> (écris-le comme il se prononce). Déjà corrigés : Léonard, Jin-Woo, Excel, Python, SQL, XP, rangs, heures…</div><textarea id="z10t" placeholder="Léonard = Léonar&#10;Jin-Woo = Djine Wou"></textarea><div class="row"><button class="bt" id="z10p" style="margin:0">▶ Tester</button></div>`;
 function place(){const r=$("jwc")&&$("jwc").closest(".row");if(r&&d.previousElementSibling!==r)r.after(d)}
 place();setInterval(place,2500);
-$("z10t").value=U().lex||"";$("z10t").oninput=()=>{U().lex=$("z10t").value;sv()};
-$("z10p").onclick=()=>{try{const vs=ss.getVoices().filter(v=>/^fr/i.test(v.lang)),u=new SpeechSynthesisUtterance("Bonjour Léonard. Jin-Woo, Excel, Python, SQL. Rang E, niveau 3, plus 30 XP, mission à 7:30.");u.lang="fr-FR";const v=vs.find(x=>x.name===S.vn)||vs[0];if(v)u.voice=v;u.rate=.95;ss.cancel();ss.speak(u)}catch(e){}};
+d.querySelector("#z10t").value=U().lex||"";d.querySelector("#z10t").oninput=()=>{U().lex=$("z10t").value;sv()};
+d.querySelector("#z10p").onclick=()=>{try{const vs=ss.getVoices().filter(v=>/^fr/i.test(v.lang)),u=new SpeechSynthesisUtterance("Bonjour Léonard. Jin-Woo, Excel, Python, SQL. Rang E, niveau 3, plus 30 XP, mission à 7:30.");u.lang="fr-FR";const v=vs.find(x=>x.name===S.vn)||vs[0];if(v)u.voice=v;u.rate=.95;ss.cancel();ss.speak(u)}catch(e){}};
 /* ===== Panneau « Missions du jour » au style Quest Info ===== */
 function mark(){const s=$("s0");if(!s)return;[...s.children].forEach(p=>{if(!p.classList||!p.classList.contains("p"))return;const h=((p.querySelector("h2")||{}).textContent||"").toUpperCase();
  if(/MISSIONS DU JOUR|TODAY.S MISSIONS/.test(h)&&!p.classList.contains("z9qp")){p.classList.add("z9fr","z9qp");const w=document.createElement("p");w.className="z9wr";w.innerHTML="<u>AVERTISSEMENT</u> : ne pas accomplir la quête quotidienne entraînera une pénalité appropriée (−50 XP).";p.appendChild(w)}})}
@@ -3656,7 +3656,7 @@ const D={"Accueil":"Home","Louis":"Louis","Armée":"Army","Journal":"Journal","D
 "MISSIONS DU JOUR":"TODAY’S MISSIONS","Missions du jour":"Today’s missions","% · prochaine actualisation":"% · next refresh","MISSION PRINCIPALE · Devenir la meilleure version de toi-même ·":"MAIN MISSION · Become the best version of yourself ·",
 "📜 Tableau de quête":"📜 Quest board","📚 Liste":"📚 List","🗂 Pile":"🗂 Stack","Liste":"List","Pile":"Stack",
 "Nouvelle mission (ex : Lire à 18h30)…":"New mission (e.g. Read at 6:30pm)…","Nouvelle mission… (ex : Lire 18h30)":"New mission… (e.g. Read 6:30pm)","Nouvelle tâche…":"New task…","Options de la mission":"Mission options","Priorité, répétition, sous-tâches":"Priority, repeat, subtasks",
-"Valide chaque mission avec une photo preuve (réglable). Toutes les missions accomplies = bonus +100 XP. Une journée ratée coûte −50 XP.":"Validate each mission with a photo proof (adjustable). All missions done = +100 XP bonus. A missed day costs −50 XP.",
+"Valide chaque mission avec une preuve, texte ou photo, (réglable). Toutes les missions accomplies = bonus +100 XP. Une journée ratée coûte −50 XP.":"Validate each mission with a photo proof (adjustable). All missions done = +100 XP bonus. A missed day costs −50 XP.",
 "Aucune suggestion":"No suggestion","OBJECTIFS":"GOALS","5 validations (missions ou donjons) liées à un objectif = 1 niveau.":"5 validations (missions or dungeons) tied to a goal = 1 level.","SUIVI DE PROGRESSION":"PROGRESS TRACKER",
 "STATISTIQUES":"STATISTICS","XP GAGNÉ · 7 DERNIERS JOURS":"XP EARNED · LAST 7 DAYS","JOURS RÉUSSIS (toutes les missions faites)":"SUCCESSFUL DAYS (all missions done)","Voir les valeurs":"Show values","Jour":"Day","Moins":"Less","Plus":"More","Total 7 j :":"7-day total:","· moyenne":"· average",
 "COMMANDE PAR GESTES":"GESTURE CONTROL","🖐 Activer les gestes (caméra)":"🖐 Enable gestures (camera)","La caméra n’est jamais affichée.":"The camera is never displayed.","✅ Valider la mission":"✅ Validate mission","✊ Poing":"✊ Fist","✋ Paume":"✋ Palm","👍 Pouce":"👍 Thumb","🤘 Rock":"🤘 Rock","🤙 Appel":"🤙 Call","🤟 Trois doigts":"🤟 Three fingers",
@@ -3673,7 +3673,7 @@ const D={"Accueil":"Home","Louis":"Louis","Armée":"Army","Journal":"Journal","D
 "JOURNAL DE BORD":"LOG BOOK","Écris tes pensées, tes objectifs, tes idées. Louis les garde en mémoire.":"Write your thoughts, goals and ideas. Louis remembers them.","Enregistrer (+20 XP / jour)":"Save (+20 XP / day)","QUÊTE SPÉCIALE":"SPECIAL QUEST","Accomplir la quête":"Complete the quest",
 "RÉGLAGES IA":"AI SETTINGS","URL du proxy Gemini":"Gemini proxy URL","Code d’accès":"Access code","Enregistrer les réglages":"Save settings","IA : Gemini (proxy)":"AI: Gemini (proxy)","IA : DeepSeek":"AI: DeepSeek","IA : Gemma local (APK)":"AI: local Gemma (APK)",
 "🤖 Voix : Robot":"🤖 Voice: Robot","Voix : Système (grave)":"Voice: System (deep)","Voix : Naturelle":"Voice: Natural","Voix : automatique":"Voice: automatic","🔊 Tester la voix":"🔊 Test voice","🔔 Son des rappels de mission":"🔔 Mission reminder sound","🔔 Son des alertes du système (rappels, minuteur, urgence)":"🔔 System alert sound (reminders, timer, urgency)",
-"Preuve photo obligatoire pour valider une mission":"Photo proof required to validate a mission","Rappels proactifs de Louis":"Louis’s proactive reminders","🔔 Activer les notifications":"🔔 Enable notifications","🗡 Voix de Jin-Woo : une phrase après chaque tâche":"🗡 Jin-Woo’s voice: a line after each task",
+"Preuve (texte ou photo) obligatoire pour valider une mission":"Photo proof required to validate a mission","Rappels proactifs de Louis":"Louis’s proactive reminders","🔔 Activer les notifications":"🔔 Enable notifications","🗡 Voix de Jin-Woo : une phrase après chaque tâche":"🗡 Jin-Woo’s voice: a line after each task",
 "SAUVEGARDE":"BACKUP","SAUVEGARDE AUTOMATIQUE":"AUTOMATIC BACKUP","Exporter":"Export","Importer":"Import","💾 Exporter":"💾 Export","📤 Partager":"📤 Share","📥 Importer":"📥 Import","Zone d’export / import (JSON)":"Export / import area (JSON)","Désactivée":"Disabled","Chaque jour":"Every day","Chaque semaine":"Every week","Chaque mois":"Every month","Fréquence":"Frequency",
 "Un fichier de sauvegarde est enregistré dans tes Téléchargements à intervalle régulier. Garde-le (Drive, e-mail…) : c’est ce qui te protège si le navigateur est vidé.":"A backup file is saved to your Downloads at regular intervals. Keep a copy (Drive, e-mail…): it protects you if the browser is cleared.","Un instantané interne est aussi gardé chaque jour (7 derniers).":"An internal snapshot is also kept daily (last 7).","Aucune sauvegarde fichier pour l’instant.":"No file backup yet.",
 "APPLICATION":"APP","Installée sur l’écran d’accueil":"Installed on the home screen","Mode hors ligne prêt":"Offline mode ready","Notifications autorisées":"Notifications allowed","Rappels par serveur (app fermée)":"Server reminders (app closed)","Synchro d’arrière-plan du navigateur":"Browser background sync","📲 Installer sur l’écran d’accueil":"📲 Install on home screen","🔔 Activer les rappels (app fermée)":"🔔 Enable reminders (app closed)","🔕 Désactiver les rappels serveur":"🔕 Disable server reminders","🧪 Tester":"🧪 Test","🔄 Mise à jour":"🔄 Update",
@@ -4614,7 +4614,7 @@ if(s0){const bar=document.createElement("div");bar.id="lxbar";
     monarque:{w:3,name:"Portail du Monarque",sub:"Apparition exceptionnelle",art:"p_abysse",c:"#8b5cf6",cat:"souverain",boss:"Le Monarque Éveillé",bart:"b_monarque",bonus:2,env:"Le ciel se referme. Le Monarque t’a remarqué.",bd:"Aucune demi-victoire n’est acceptée."}
   };
 
-  const PRESETS = [["Anglais","mots appris",20,"int"],["Programmation","exercices résolus",3,"pro"],["Sport","séries",5,"san"],["Lecture","pages",15,"int"],["Mathématiques","exercices",8,"int"],["Data Science","exercices",3,"pro"]];
+  const PRESETS = [["Anglais","mots appris",20,"int"],["Programmation","exercices résolus",3,"pro"],["Sport","séries",5,"san"],["Lecture","pages",15,"int"],["Mathématiques","exercices",8,"int"],["Data Science","exercices",3,"pro"],["Data Analyst : bases SQL","requêtes",3,"int"],["Data Analyst : mini-projet","graphiques",2,"pro"],["Data Scientist : exploration","constats",3,"int"],["Data Scientist : modèle simple","essais",2,"pro"],["Data Engineer : script CSV","scripts",1,"pro"],["Data Engineer : pipeline","étapes documentées",3,"pro"],["Finance : budget","dépenses notées",5,"dis"],["Finance : lire un bilan","points relevés",3,"int"],["Marketing : accroches","accroches",3,"com"],["Marketing : analyse","publications analysées",1,"pro"]];
   const ATTR = [["pro","Programmation"],["int","Intelligence"],["com","Communication"],["san","Santé"],["dis","Discipline"],["con","Confiance"]];
   const esc2 = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const dj = () => {
@@ -5248,7 +5248,6 @@ check();setInterval(check,6e5);document.addEventListener("visibilitychange",()=>
 #s0 button{color:#e8f1ff!important}
 </style>
 <script>(()=>{const s0=document.getElementById("s0"),h=document.getElementById("slHud32");if(s0&&h)s0.prepend(h)})();</script>
-<button id="sysQuit" type="button" class="sys-quit" aria-label="Quitter le système" title="Quitter le système">Quitter</button>
 <style>
 .sys-quit {
   position: fixed;
@@ -5550,18 +5549,39 @@ pro:["📊","Productivité",[["Bloc de travail (25 min)","Une seule tâche, sans
 com:["💬","Communication",[["Envoyer un message utile","Celui que tu repoussais."],["Parler 5 min à voix haute","Résume ce que tu as appris."],["Prendre des nouvelles d’un proche","Un appel court suffit."]]],
 san:["🏃","Santé",[["Marcher 15 minutes","À un rythme confortable."],["Étirements (10 min)","En douceur, sans forcer."],["Se coucher à l’heure","Coupe les écrans un peu avant."]]],
 con:["⭐","Confiance",[["Écrire 3 réussites","Même petites."],["Oser une question","En cours, au travail ou en ligne."],["Montrer ton travail","Partage une chose que tu as faite."]]]};
+const IC={'dis': '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>', 'int': '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-1.5-8-.5v13c3-1 6-1 8 .5 2-1.5 5-1.5 8-.5v-13c-3-1-6-1-8 .5zM12 6v13"/></svg>', 'pro': '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-10"/></svg>', 'com': '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>', 'san': '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>', 'con': '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.7 9.6 9z"/></svg>'};
+const HOW=Object.fromEntries(`Ranger ton espace (10 min)|10|1) Choisis une seule zone 2) Jette et classe 3) Pose seulement l’utile|ce qui a changé
+Préparer demain|5|1) Liste tes tâches 2) Garde 3 priorités 3) Fixe l’heure de la première|les 3 priorités
+30 min sans réseaux sociaux|30|1) Coupe les notifications 2) Pose le téléphone loin 3) Lance une minuterie|l’activité faite à la place
+Lire 10 pages|20|1) Choisis le texte 2) Lis sans interruption 3) Écris une idée|l’idée retenue
+Apprendre 10 mots|15|1) Choisis 10 mots 2) Écris une phrase pour chacun 3) Teste-toi sans regarder|les 10 mots
+Étudier une notion (20 min)|20|1) Choisis une question précise 2) Lis et note 3) Explique sans regarder|ton explication
+Bloc de travail (25 min)|25|1) Écris la tâche 2) Coupe les distractions 3) Travaille puis note le résultat|le résultat obtenu
+Terminer une tâche en attente|30|1) Choisis-la 2) Écris la première action 3) Va jusqu’au bout ou note ce qui bloque|la tâche et son état
+Faire le bilan du jour|10|1) Note ce qui est fait 2) Note un blocage 3) Choisis l’action de demain|les 3 lignes
+Envoyer un message utile|5|1) Choisis la personne 2) Écris une demande claire 3) Relis et envoie|à qui et pourquoi
+Parler 5 min à voix haute|5|1) Note 3 points 2) Parle sans lire 3) Note un point à améliorer|le point à améliorer
+Prendre des nouvelles d’un proche|10|1) Choisis un proche 2) Appelle ou écris 3) Écoute sa réponse|la personne contactée
+Marcher 15 minutes|15|1) Mets des chaussures confortables 2) Marche doucement 3) Arrête en cas de douleur|la durée faite
+Étirements (10 min)|10|1) Échauffe-toi doucement 2) Tiens chaque position sans forcer 3) Respire|les zones étirées
+Se coucher à l’heure|5|1) Fixe l’heure 2) Coupe les écrans avant 3) Prépare ta chambre|l’heure du coucher
+Écrire 3 réussites|5|1) Repense à ta journée 2) Écris 3 faits 3) Note ton rôle dans chacun|les 3 réussites
+Oser une question|10|1) Écris la question 2) Choisis à qui la poser 3) Pose-la et note la réponse|question et réponse
+Montrer ton travail|15|1) Choisis un travail 2) Partage-le à une personne de confiance 3) Demande un avis précis|l’avis reçu`.split("\n").map(l=>{const[t,m,h,p]=l.split("|");return[t,{m:+m,h,p}]}));
 function fill(){
  const list=document.getElementById("slhSugList");if(!list||typeof S!=="object"||!S)return;
+ if(window.lxPar&&window.lxPar())return;
  const day=new Date().toISOString().slice(0,10),who=(typeof ME!=="undefined"&&ME&&ME.name)||"";
  const seed=[...(day+who)].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,7),at=S.at||{};
  const keys=Object.keys(P).map((k,i)=>[k,Number(at[k]||0),(seed>>i*3)&7]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);
+ if(S.sug0&&S.sug0.d===day&&S.sug0.who===who)keys.splice(0,keys.length,...S.sug0.k);else{S.sug0={d:day,who,k:[...keys]};sv()}
  if((S.fa||0)>=70)keys.splice(0,0,...keys.splice(keys.indexOf("san"),1));
  [...list.querySelectorAll(".slh-sug-item")].slice(0,3).forEach((it,i)=>{
   const k=keys[i],[ico,label,tasks]=P[k],[t,d]=(S.fa||0)>=70&&k==="san"?tasks[2]:tasks[(seed+i)%tasks.length];
   const btn=it.querySelector(".slh-accept"),done=(S.ms||[]).some(m=>m.t===t),sig=t+done;if(btn.dataset.sig===sig)return;btn.dataset.sig=sig;
-  it.querySelector(".slh-sug-ico").textContent=ico;it.querySelector("b").textContent=t;
-  it.querySelector("small").textContent=d+((S.fa||0)>=70&&k==="san"?" Tu es fatigué.":" À renforcer : "+label+".");
-  it.querySelector(".slh-xp-tag").textContent="+"+(i?30:40)+" XP";
+  it.querySelector(".slh-sug-ico").innerHTML=IC[k];it.querySelector("b").textContent=t;
+  const w=HOW[t];it.querySelector("small").textContent=w.h+". "+w.m+" min. Preuve : "+w.p+"."+((S.fa||0)>=70?" Fatigué : fais-en la moitié.":" À renforcer : "+label+".");
+  it.querySelector(".slh-xp-tag").textContent="+"+(w.m<=10?20:w.m<=25?35:50)+" XP";
   btn.dataset.t=t;btn.dataset.a=k;btn.disabled=done;btn.textContent=done?"Ajoutée ✓":"Accepter"});
 }
 fill();setInterval(fill,3000);
@@ -5574,5 +5594,208 @@ body #slHud32 .slh-event{border-color:#24466f!important;background-color:#0a1426
 #slHud32 .slh-event *{color:#e8f1ff}
 </style>
 <style>body #toast:not(.v){visibility:hidden!important;opacity:0!important}</style>
+<style id="lxuni">
+.uico{width:22px;height:22px;fill:none;stroke:#38bdf8;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body #slHud32 .slh-sug-ico,body #slHud32 .slh-mini-ico{background:#10233f!important;border:1px solid #24466f!important;box-shadow:none!important;display:flex!important;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;flex:none}
+body #slHud32 .slh-mini-ico{margin:0 auto 6px}
+body #slHud32 .slh-stat-ico .uico{width:20px;height:20px}
+body .s #dg33SwitchBar button.dg33-tab.active{background:#e8eef7!important;color:#0b1220!important;border-color:#e8eef7!important}
+body #mini{display:none!important}
+body>.top{flex-wrap:wrap}
+body #slHud32 .slh-sug-item .slh-sug-txt{margin-left:12px;min-width:0}
+body:has(#s0.a) #z9f#z9f,body:has(#s5.a) #z9f#z9f,body:has(#s6.a) #z9f#z9f{display:none}
+body #obp.ob button.bt{flex:0 0 auto}
+body #obp.ob,body #ob.ob{justify-content:flex-start;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px))}
+body .ob .dots{display:flex;gap:6px}body .ob .dots i{flex:1;width:auto;height:4px;border-radius:2px;background:#1b3050}body .ob .dots i.on{background:#38bdf8}
+body .ob .obstep{align-self:center;color:#9fc0df;font-size:13px;text-align:left}
+body .ob h1,body .ob h1 small{text-shadow:none}
+body .ob button{box-shadow:none!important;background:#10233f!important;color:#e8f1ff!important;border:1px solid #24466f!important;border-radius:10px!important;flex:0 0 auto}
+body .ob button.on{background:#1d4f86!important;border-color:#38bdf8!important}
+body .ob button.bt{background:#fff!important;color:#0b1220!important;border-color:#fff!important;font-weight:800;width:100%;flex:1 1 auto;min-height:52px}
+</style>
+<script>
+(()=>{
+const K=["SQL","Tableur","Visualisation","Statistiques"];
+// compétence|niveau|minutes|action|résultat (étape = tiers du niveau)
+const M=`0|1|15|Écris 2 requêtes SELECT sur une table ventes(ville, produit, montant)|2 requêtes
+1|1|15|Saisis 10 ventes inventées dans un tableur et calcule le total et la moyenne|total et moyenne
+2|1|15|Dessine en barres les ventes A=12, B=7, C=20 et écris une conclusion|graphique décrit et conclusion
+3|1|10|Calcule la moyenne et la médiane de 4, 8, 9, 15, 40 et explique l'écart|2 valeurs et 1 phrase
+0|1|20|Écris 3 filtres WHERE sur ventes(ville, produit, montant)|3 requêtes
+1|1|20|Trie et filtre 10 ventes inventées, puis note la plus grosse|la ligne trouvée
+2|1|10|Choisis un graphique pour : évolution, comparaison, répartition|3 choix expliqués
+3|1|15|Calcule le pourcentage de chaque part pour A=30, B=50, C=20 sur 100 puis sur 200|6 pourcentages
+0|2|20|Écris un GROUP BY qui donne le total des montants par ville|la requête
+1|2|30|Nettoie 10 lignes contenant « Paris », « paris  » et un doublon, écris tes règles|règles de nettoyage
+2|2|20|Corrige un graphique dont l'axe commence à 90 pour des valeurs 92 à 96 : explique|problème et correction
+3|2|20|Compare les écarts de 10,10,10 et 0,10,20 avec l'écart-type|2 résultats
+0|2|30|Écris une jointure entre ventes(client_id, montant) et clients(id, nom)|la requête
+1|2|30|Crée un tableau croisé des ventes par ville et produit|totaux obtenus
+2|2|30|Construis 2 graphiques à partir de 12 mois de chiffres inventés|2 conclusions
+3|2|15|Trouve la valeur aberrante de 5,6,5,7,60 et décide quoi en faire|décision justifiée
+0|3|30|Écris une requête avec sous-requête : clients au-dessus de la moyenne|la requête
+1|3|45|Crée un mini tableau de bord avec 3 indicateurs sur tes ventes inventées|3 indicateurs
+2|3|30|Présente en 5 phrases une analyse à un responsable|les 5 phrases
+3|3|30|Explique avec un exemple pourquoi corrélation n'est pas causalité|exemple précis
+0|3|45|Classe les produits par ville avec RANK() OVER (PARTITION BY ...)|la requête
+1|3|30|Documente les étapes de nettoyage de ton fichier|liste des étapes
+2|3|45|Rédige un projet montrable : question, données, graphique, conclusion|le texte du projet
+3|3|45|Conçois un test A/B : hypothèse, mesure, durée, limite|les 4 points
+4|1|5|Note tes 3 priorités de demain|3 priorités
+4|1|10|Marche ou étire-toi doucement|ce que tu as fait
+4|1|5|Explique à voix haute une notion apprise|la notion et ton explication
+4|1|10|Range ton espace de travail|ce qui a changé
+4|1|5|Note une réussite du jour|la réussite
+4|1|10|Lis 2 pages sur les données et note une idée|l'idée
+4|1|5|Envoie un message utile que tu repoussais|à qui et pourquoi
+4|1|10|Fais une pause sans écran|comment tu te sens`.split("\n").map((l,i)=>{const[c,n,m,a,r]=l.split("|");return{id:"da"+i,c:+c,n:+n,m:+m,a,r}});
+for(const[i,l]of `0|1|10|Note toutes tes dépenses du jour|la liste et le total
+1|1|15|Classe un revenu, un loyer, un prêt et un stock en actif, passif, produit ou charge|4 classements
+2|1|15|Calcule la marge d'un article acheté 60 et vendu 90|marge et taux
+3|1|15|Explique action et obligation avec un exemple inventé chacun|2 définitions
+0|1|20|Prépare un budget d'un mois fictif : revenu 1000, besoins, envies, épargne|le budget équilibré
+1|1|20|Enregistre 5 opérations fictives en débit et crédit|5 écritures
+2|1|20|Explique le ratio dette / revenu avec dette 300 et revenu 1000|calcul et sens
+3|1|15|Explique pourquoi diversifier avec un exemple de 2 secteurs|ton exemple
+0|2|20|Compare ton budget prévu et tes dépenses réelles|3 écarts expliqués
+1|2|30|Construis un bilan fictif équilibré de 6 lignes|actif égal au passif
+2|2|30|Lis un bilan fictif : actif 500, dettes 300, capital 200, et relève 3 points|3 observations
+3|2|20|Calcule l'effet d'une inflation de 10 % sur 1000 pendant 2 ans|pouvoir d'achat restant
+0|2|30|Calcule une réserve de 3 mois de dépenses fictives et un plan pour la constituer|montant et plan
+1|2|30|Établis un compte de résultat fictif|bénéfice ou perte
+2|2|30|Calcule rentabilité et liquidité d'une entreprise inventée|2 ratios interprétés
+3|2|20|Explique le lien entre taux d'intérêt et crédit|3 phrases et un exemple
+0|3|45|Construis un budget sur 6 mois avec un imprévu|le tableau
+1|3|45|Passe d'un résultat à la trésorerie avec un exemple|la différence expliquée
+2|3|45|Analyse 2 années fictives d'une entreprise|3 évolutions
+3|3|30|Présente les risques d'un marché sans conseiller d'achat ni de vente|3 risques
+0|3|30|Rédige une méthode de budget qu'un débutant peut suivre|5 étapes
+1|3|30|Vérifie un bilan contenant une erreur que tu as introduite|la correction
+2|3|45|Rédige un projet montrable : diagnostic d'une entreprise fictive|le diagnostic
+3|3|30|Compare 2 indices fictifs sur 6 mois|courbes et lecture`.split("\n").entries()){const[c,n,m,a,r]=l.split("|");M.push({id:"fi"+i,c:+c,n:+n,m:+m,a,r})}
+for(const[i,l]of `0|1|15|Écris 3 accroches pour vendre une gourde à un étudiant|3 accroches et la meilleure
+1|1|15|Définis un client type : âge, besoin, frein, canal|la fiche
+2|1|15|Liste 10 mots qu'on taperait pour chercher une gourde|10 mots-clés
+3|1|10|Relève les vues et réactions d'une publication et calcule le taux|le taux
+0|1|20|Rédige une publication avec une seule action demandée|le texte
+1|1|20|Compare 2 comptes d'un même secteur|3 différences
+2|1|15|Écris un titre et une description pour une page produit|les 2 textes
+3|1|15|Explique portée, clic et conversion avec des chiffres inventés|3 définitions
+0|2|30|Prépare un calendrier de 5 publications|dates, sujets, formats
+1|2|20|Écris 2 versions d'un message pour 2 clients types|les 2 versions
+2|2|30|Rédige le plan d'un article répondant à une question précise|titre et 4 intertitres
+3|2|20|Compare 2 publications fictives et décide laquelle refaire|décision chiffrée
+0|2|30|Écris le scénario d'une vidéo de 30 secondes|les plans
+1|2|30|Trace le parcours d'un client de la découverte à l'achat|les étapes
+2|2|20|Améliore un titre faible et justifie|avant et après
+3|2|30|Construis un tableau de 4 indicateurs|tableau et objectifs
+0|3|45|Rédige une campagne d'une semaine pour un produit inventé|messages et canaux
+1|3|30|Segmente une audience en 3 groupes|3 groupes et offres
+2|3|45|Fais l'audit SEO d'une page de ton choix|3 problèmes et solutions
+3|3|30|Conçois un test A/B d'accroche|hypothèse et mesure
+0|3|45|Rédige une charte de ton pour une marque inventée|règles et exemples
+1|3|30|Écris 3 réponses à des avis négatifs fictifs|3 réponses
+2|3|30|Organise 12 mots-clés par intention|le classement
+3|3|45|Rédige un projet montrable : bilan d'une campagne fictive|résultats et leçons`.split("\n").entries()){const[c,n,m,a,r]=l.split("|");M.push({id:"mk"+i,c:+c,n:+n,m:+m,a,r})}
+for(const[i,l]of `0|1|15|Écris un code Python qui affiche la moyenne de 5 notes|le code
+1|1|15|Calcule moyenne et médiane de 2,3,3,4,30 et choisis la plus utile|choix justifié
+2|1|10|Donne un exemple de classification et un de régression|2 exemples
+3|1|15|Écris 10 lignes de données inventées et nomme la colonne à prédire|le tableau et la cible
+0|1|20|Écris une boucle qui compte les valeurs vides d'une liste|le code
+1|1|20|Calcule la probabilité de tirer 2 rouges parmi 3 rouges et 2 bleues sans remise|le calcul
+2|1|20|Sépare 10 exemples en 8 d'entraînement et 2 de test et explique pourquoi|explication
+3|1|15|Repère 3 problèmes possibles dans un jeu de données de clients|3 problèmes
+0|2|30|Charge un petit CSV avec pandas et affiche describe()|code et résultat
+1|2|20|Calcule une corrélation sur 6 paires inventées et interprète|valeur et sens
+2|2|30|Entraîne une régression linéaire sur 10 points et note son score|le score
+3|2|30|Explore un jeu de données et relève 3 constats|3 constats
+0|2|30|Écris une fonction qui remplace les vides par la médiane|la fonction
+1|2|20|Explique la p-value avec un test de pièce|ton exemple
+2|2|30|Compare précision et rappel avec 8 vrais positifs, 2 faux positifs, 4 faux négatifs|2 valeurs
+3|2|30|Trace 2 graphiques d'exploration et conclus|2 conclusions
+0|3|45|Écris un pipeline de préparation puis d'entraînement|le code
+1|3|30|Explique le surapprentissage avec des scores train et test|diagnostic
+2|3|45|Compare 2 modèles par validation croisée|les scores
+3|3|45|Rédige un projet montrable : question, données, modèle, limites|le texte
+0|3|30|Ajoute un test qui vérifie ta fonction de nettoyage|le test
+1|3|30|Calcule un intervalle de confiance pour 60 succès sur 100|l'intervalle
+2|3|30|Ajuste un paramètre d'un modèle et note l'effet|3 essais
+3|3|30|Repère une fuite de données dans un scénario que tu décris|la fuite et la correction`.split("\n").entries()){const[c,n,m,a,r]=l.split("|");M.push({id:"ds"+i,c:+c,n:+n,m:+m,a,r})}
+for(const[i,l]of `0|1|15|Écris une requête SELECT avec ORDER BY sur une table commandes|la requête
+1|1|15|Écris un code Python qui lit une liste et affiche son total|le code
+2|1|10|Dessine en texte le flux : source, transformation, destination|le flux
+3|1|15|Initialise un dépôt Git et écris un premier commit|les commandes
+0|1|20|Écris un CREATE TABLE avec 4 colonnes et une clé primaire|le script
+1|1|20|Écris un script qui transforme un CSV de 5 lignes en majuscules|le script
+2|1|20|Documente un flux de données : entrées, règles, sorties|la fiche
+3|1|15|Crée une branche Git et explique la fusion|les commandes
+0|2|30|Écris une jointure avec agrégation sur 2 tables|la requête
+1|2|30|Ajoute à ton script le rejet des lignes invalides|script et exemple
+2|2|30|Ajoute à un flux des contrôles de qualité|3 contrôles
+3|2|20|Résous un conflit Git créé dans un fichier de test|les étapes
+0|2|30|Explique quand créer un index avec un exemple|requête et index
+1|2|30|Écris une fonction de transformation et 2 tests|code et tests
+2|2|30|Conçois le relancement d'un traitement sans doublons|la méthode
+3|2|20|Rédige un README qui explique comment lancer ton script|le README
+0|3|45|Modélise une table de faits et 3 dimensions|le schéma
+1|3|45|Charge un CSV dans SQLite avec Python|le script
+2|3|45|Planifie un pipeline quotidien avec gestion des erreurs|le plan
+3|3|30|Prépare une demande de fusion avec une description claire|le texte
+0|3|30|Optimise une requête lente que tu décris|avant et après
+1|3|30|Ajoute des journaux d'exécution à ton script|le code
+2|3|45|Rédige un projet montrable : pipeline CSV vers base|schéma et explication
+3|3|30|Ajoute un .gitignore et retire les secrets d'un exemple|les fichiers`.split("\n").entries()){const[c,n,m,a,r]=l.split("|");M.push({id:"de"+i,c:+c,n:+n,m:+m,a,r})}
+const KS={ds:["Python","Statistiques","Machine learning","Exploration"],de:["SQL","Python","Pipelines","Git"],da:K,fi:["Budget","Comptabilité","Analyse financière","Marchés"],mk:["Contenu","Réseaux sociaux","SEO","Mesure"]},NM={da:"Data Analyst",ds:"Data Scientist",de:"Data Engineer",fi:"Finance (éducatif)",mk:"Marketing digital"},pid=()=>S.parc?.id||"da";
+const xp=m=>m<=10?20:m<=25?35:m<=45?50:60;
+const today=()=>window.lxDay??Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const lv=(p,c)=>Math.max(1,Math.min(3,p.niv+(p.adj[c]||0)));
+function pick(p,slot,used,left){
+ const d=today(),cnt=c=>p.log.filter(x=>x.c===c&&x.id.startsWith(pid())).length;
+ return M.filter(m=>(slot===2)===(m.c===4)&&(m.c===4||m.id.startsWith(pid()))&&!used.includes(m.id)&&m.m<=left&&!(d-p.seen[m.id]<7))
+  .sort((a,b)=>(a.c===4?0:Math.abs(a.n-lv(p,a.c))-Math.abs(b.n-lv(p,b.c))||(slot===1?cnt(a.c)-cnt(b.c):0))||(p.seen[a.id]||0)-(p.seen[b.id]||0))[0];
+}
+function day(){const p=S.parc,d=today();
+ if(p.day.d!==d){const ids=[];let left=p.tm;
+  [0,1,2].forEach(s=>{const m=pick(p,s,ids,s<2?left-5:left);if(m){ids.push(m.id);p.seen[m.id]=d;left-=m.m}});
+  p.day={d,ids,ok:[]};sv()}
+ return p.day}
+let sig="";
+function btn(t,f){const b=document.createElement("button");b.textContent=t;b.style.cssText="min-height:44px;margin:4px 6px 0 0;padding:0 12px;border-radius:10px;border:1px solid #38bdf8;background:#10233f;color:#e8f1ff";b.onclick=f;return b}
+function el(t,x){const e=document.createElement(t);e.textContent=x;return e}
+function panel(title){document.getElementById("lxp")?.remove();const d=el("div","");d.id="lxp";d.className="ob";d.style.cssText="position:fixed;inset:0;z-index:9999;background:#0a1426;overflow:auto;padding:24px 16px";d.appendChild(el("h2",title));document.body.appendChild(d);return d}
+function setup(){const d=panel("Mon parcours"),c={id:pid(),niv:S.parc?.niv||1,tm:S.parc?.tm||30};
+ const row=(label,key,opts)=>{d.appendChild(el("p",label));const bs=opts.map(([t,v])=>{const b=btn(t,()=>{c[key]=v;paint()});b.v=v;d.appendChild(b);return b});const paint=()=>bs.forEach(b=>b.style.background=b.v===c[key]?"#1d4f86":"#10233f");paint()};
+ row("Métier visé","id",Object.entries(NM).map(([v,t])=>[t,v]));
+ row("Ton niveau","niv",[["Débutant",1],["Intermédiaire",2],["Avancé",3]]);
+ row("Minutes par jour","tm",[15,30,45,60].map(v=>[v+" min",v]));
+ d.appendChild(el("p",""));
+ d.append(btn("Enregistrer",()=>{S.parc={adj:{},seen:{},log:[],...S.parc,...c,on:1,day:{}};sv();sig="";d.remove();window.lxPar()}),btn("Annuler",()=>d.remove()));
+ if(S.parc?.on)d.append(btn("Arrêter le parcours",()=>{S.parc.on=0;sv();location.reload()}));}
+function proof(m){const d=panel(m.a);d.appendChild(el("p","Preuve demandée : "+m.r));const t=document.createElement("textarea");t.style.cssText="width:100%;min-height:140px";const err=el("p","");
+ const ph=document.createElement("input");ph.type="file";ph.accept="image/*";ph.style.cssText="min-height:44px;width:100%";
+ d.append(el("p","Écris ta preuve, ou ajoute une photo :"),t,ph,el("p","La photo reste sur ton téléphone et n’est pas enregistrée."),err,btn("Valider",()=>{const v=t.value.trim();if(v.length<10&&!ph.files.length)return err.textContent="Écris au moins 10 caractères ou ajoute une photo.";const p=S.parc;if(p.day.ok.includes(m.id))return d.remove();
+  p.day.ok.push(m.id);p.log.push({id:m.id,c:m.c,d:today(),t:v.slice(0,300),photo:ph.files.length?1:0});p.log=p.log.slice(-60);gain(xp(m.m),m.c===4?"dis":"int");sv();d.remove();sig="";window.lxPar()}),btn("Fermer",()=>d.remove()));}
+function change(m,delta){const p=S.parc,x=p.day,i=x.ids.indexOf(m.id);p.adj[m.c]=Math.max(1-p.niv,Math.min(3-p.niv,(p.adj[m.c]||0)+delta));
+ const left=p.tm-x.ids.reduce((s,id)=>id===m.id?s:s+M.find(q=>q.id===id).m,0),n=pick(p,i===2?2:i,x.ids,left);
+ if(n){x.ids[i]=n.id;p.seen[n.id]=today()}sv();sig="";window.lxPar()}
+window.lxSetup=setup;
+window.lxPar=()=>{const list=document.getElementById("slhSugList");if(!list||!ME)return false;
+ if(!S.parc?.on){if(!document.getElementById("lxgo")){const b=btn("Choisir mon parcours",setup);b.id="lxgo";list.before(b)}return false}
+ document.getElementById("lxgo")?.remove();
+ const x=day(),tired=(S.fa||0)>=70,s=JSON.stringify([ME.id,x,tired]);if(s===sig&&list.dataset.p)return true;sig=s;list.dataset.p=1;list.textContent="";
+ x.ids.forEach(id=>{const m=M.find(q=>q.id===id),ok=x.ok.includes(id),c=el("div","");c.className="lxm";c.style.cssText="border:1px solid #24466f;border-radius:10px;padding:10px;margin-bottom:8px";
+  c.append(el("b",m.a),el("p",`${m.c===4?"Habitude":KS[pid()][m.c]+" · niveau "+m.n} · ${m.m} min · +${xp(m.m)} XP`),el("p","Résultat : "+m.r+(tired?". Fatigue élevée : fais-en la moitié.":"")));
+  if(ok)c.append(el("p","Validée"));else{c.append(btn("Faire et valider",()=>proof(m)));if(m.c!==4)c.append(btn("Trop facile",()=>change(m,1)),btn("Trop difficile",()=>change(m,-1)))}
+  list.append(c)});
+ const w=S.parc.log.filter(l=>today()-l.d<7),low=KS[pid()].map((k,i)=>[k,w.filter(l=>l.c===i&&l.id.startsWith(pid())).length]).sort((a,b)=>a[1]-b[1])[0][0];
+ list.append(el("p",`7 derniers jours : ${w.length} mission(s). À travailler : ${low}.`),btn("Régler mon parcours",setup));return true};
+})();
+</script>
+<style>button{min-height:44px}</style>
+<script>
+(()=>{const re=/^\s*(?:[\p{Extended_Pictographic}\uFE0F\u200D]+\s*)+/u;
+const clean=()=>{if(window.LGL&&!/^fr/.test(LGL()))return;document.querySelectorAll("button").forEach(b=>{if(!/\p{L}/u.test(b.textContent))return;const w=document.createTreeWalker(b,4);let n;while(n=w.nextNode())if(re.test(n.data))n.data=n.data.replace(re,"")})};
+let q=0;new MutationObserver(()=>{if(!q){q=1;setTimeout(()=>{q=0;clean()},100)}}).observe(document.body,{childList:true,subtree:true,characterData:true});clean()})();
+</script>
 </body>
 </html>
