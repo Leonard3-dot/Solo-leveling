@@ -2045,7 +2045,7 @@ class NSR{constructor(){this.lang=(window.LGL?LGL():"fr-FR")}start(){const P=win
 const SR=NAT&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SpeechRecognition?NSR:(window.SpeechRecognition||window.webkitSpeechRecognition);
 $("mic").onclick=()=>{if(!SR)return toast("Micro non supporté ici");const r=new SR;r.lang=(window.LGL?LGL():"fr-FR");r.onresult=e=>send(e.results[0][0].transcript);r.onerror=()=>toast("Micro indisponible");r.start()};
 setInterval(()=>$("clk").textContent=new Date().toLocaleString((window.LGL?LGL():"fr-FR"),{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),1000);
-$("go").onclick=()=>{try{au().resume()}catch(e){}window.lxStart&&window.lxStart(),boot(()=>{const end=()=>{$("ov").remove();go2()};window.lxEnd?window.lxEnd(end):end()})};function go2(){const h=new Date().getHours();const g="Bienvenue "+UT()+", le système est prêt ! "+S.ms.filter(m=>!m.d).length+" missions t’attendent.";add(g,"l");say(g);fx("quest","[ SYSTÈME ÉVEILLÉ ]");if(S.wk)wake(true);if(S.gs)gOn();gload();if(S.qa!==T())setTimeout(boardLater,2200);if(S.dp)setTimeout(dexit,3500)};
+$("go").onclick=()=>{try{au().resume()}catch(e){}window.lxStart&&window.lxStart(),boot(()=>{const end=()=>{$("ov").remove();go2()};window.lxEnd?window.lxEnd(end):end()})};function go2(){const h=new Date().getHours();const g="Bienvenue "+UT()+", le système est prêt ! "+S.ms.filter(m=>!m.d).length+" missions t’attendent.";add(g,"l");window.lxHello?lxHello(g):say(g);fx("quest","[ SYSTÈME ÉVEILLÉ ]");if(S.wk)wake(true);if(S.gs)gOn();gload();if(S.qa!==T())setTimeout(boardLater,2200);if(S.dp)setTimeout(dexit,3500)};
 let W=null,WON=false,AWAKE=0,UNL=!S.vp,SP=0;
 function fx(k,t,s){if(!s)snd(k==="lv"?"lv":k==="arise"?"arise":"quest");if(k==="arise")burst("arise");if(k==="lv"){burst("lv");const h=$("hud");h.classList.add("aw");setTimeout(()=>h.classList.remove("aw"),700)}const d=document.createElement("div");d.className="fx "+k;d.innerHTML="<div class='r'></div><div class='r r2'></div><b>"+esc(t)+"</b>";document.body.appendChild(d);if(k==="lv"){const e=document.querySelector(".s.a");e.classList.add("shk");setTimeout(()=>e.classList.remove("shk"),600)}setTimeout(()=>d.remove(),3400)}
 const WK=/\b(louis|luis|louie|louise|lewis)\b/i;
@@ -5796,6 +5796,39 @@ window.lxPar=()=>{const list=document.getElementById("slhSugList");if(!list||!ME
 (()=>{const re=/^\s*(?:[\p{Extended_Pictographic}\uFE0F\u200D]+\s*)+/u;
 const clean=()=>{if(window.LGL&&!/^fr/.test(LGL()))return;document.querySelectorAll("button").forEach(b=>{if(!/\p{L}/u.test(b.textContent))return;const w=document.createTreeWalker(b,4);let n;while(n=w.nextNode())if(re.test(n.data))n.data=n.data.replace(re,"")})};
 let q=0;new MutationObserver(()=>{if(!q){q=1;setTimeout(()=>{q=0;clean()},100)}}).observe(document.body,{childList:true,subtree:true,characterData:true});clean()})();
+</script>
+<style>body:has(.s.a #dg33SwitchBar) #z9f#z9f{display:none}</style>
+<style>#lxsys{position:fixed;inset:0;z-index:9998;background:#050b1fee;overflow:auto;padding:24px 14px}#lxsys section{border:1px solid #38bdf8;background:#0a1426;box-shadow:0 0 12px #38bdf844;padding:12px;margin:0 0 12px}#lxsys h3{color:#7dd3fc;letter-spacing:2px;margin-bottom:6px}#lxsys textarea{width:100%;min-height:100px}#lxsys button,#lxopen{min-height:44px;margin-top:8px;padding:0 14px;background:#10233f;color:#e8f1ff;border:1px solid #38bdf8}</style>
+<script>
+(()=>{let btnTxt="",at=0;
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(b){btnTxt=b.textContent.trim().slice(0,30);at=Date.now()}},true);
+const _g=gain;gain=function(n,a){const x=S.xp,l=S.lv;_g(n,a);if(S.xp===x&&S.lv===l)return;if(n<0)S.debt=(S.debt||0)-n;S.hist=[{n,t:Date.now(),w:Date.now()-at<5000?"après « "+btnTxt+" »":"automatique"},...(S.hist||[])].slice(0,15);sv()};
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+function box(d,title,...lines){const s=el("section","");s.append(el("h3",title),...lines.map(l=>el("p",l)));d.append(s);return s}
+function write(s,label,min,done){const t=document.createElement("textarea"),m=el("p",""),b=el("button",label);b.onclick=()=>{const v=t.value.trim();if(v.length<min)return m.textContent=min+" caractères minimum ("+v.length+" écrits).";done(v);open()};s.append(t,m,b)}
+function open(){document.getElementById("lxsys")?.remove();const d=el("div","");d.id="lxsys";const day=T(),now=new Date(),left=Math.round((new Date(now).setHours(24,0,0,0)-now)/6e4);
+ const names={dis:"Discipline",int:"Intelligence",pro:"Productivité",com:"Communication",san:"Santé",con:"Confiance"};
+ box(d,"STATUT","Niveau "+S.lv+" · Rang "+rank(S.lv),"XP "+S.xp+" / "+need(S.lv),Object.entries(S.at).map(([k,v])=>(names[k]||k)+" "+v).join(" · "));
+ const ms=S.ms||[];box(d,"QUÊTE DU JOUR","Objectif : "+ms.filter(m=>m.d).length+" / "+ms.length+" missions validées","Temps restant : "+Math.floor(left/60)+" h "+left%60+" min","Récompense : XP de chaque mission ; bonus +100 XP si tout est fait","Conséquence : une journée manquée coûte 50 XP");
+ const id=S.parc?.id;S.exam=S.exam||{};
+ if(!S.parc?.on)box(d,"EXAMEN DE RANG","Choisis d’abord un parcours sur l’accueil.");
+ else{const n=S.parc.log.filter(l=>l.id.startsWith(id)).length;const s=box(d,"EXAMEN DE RANG",S.exam[id]?"Examen réussi le "+S.exam[id]:n<8?"Se débloque après 8 missions du parcours ("+n+" / 8).":"Décris ton mini-projet : but, travail fait, résultat. Récompense : 100 XP.");
+  if(!S.exam[id]&&n>=8)write(s,"Rendre l’examen",100,v=>{S.exam[id]=day;S.examTxt=v.slice(0,600);gain(100,"pro");sv()})}
+ if(S.debt>0){const r=Math.min(50,S.debt),s=box(d,"RATTRAPAGE",S.debtDay===day?"Déjà fait aujourd’hui. Reviens demain.":"Fais une petite tâche en retard et décris-la pour récupérer "+r+" XP.");
+  if(S.debtDay!==day)write(s,"Valider le rattrapage",40,()=>{S.debtDay=day;S.debt-=r;gain(r);sv()})}
+ window.lxVoiceBox&&lxVoiceBox(d);
+ box(d,"HISTORIQUE XP",...((S.hist||[]).length?S.hist.map(h=>(h.n>0?"+":"")+h.n+" XP · "+new Date(h.t).toLocaleDateString("fr-FR")+" · "+h.w):["Aucun gain enregistré pour le moment."]));
+ const c=el("button","Fermer");c.onclick=()=>d.remove();d.append(c);document.body.append(d)}
+const add=()=>{const l=document.getElementById("slhSugList");if(l&&!document.getElementById("lxopen")){const b=el("button","Ouvrir le Système");b.id="lxopen";b.onclick=open;l.parentElement.prepend(b)}};add();setInterval(add,3000)})();
+</script>
+<script>
+(()=>{const ss=window.speechSynthesis,ja=()=>ss?ss.getVoices().filter(v=>/^ja/i.test(v.lang)):[];ss&&ss.getVoices();
+const pick=()=>{const l=ja(),k=localStorage.getItem("louis_jpv");return l.find(v=>v.name===k)||l.find(v=>/otoya|ichiro|keita|hattori|(^|[^e])male|-ja[cd]-/i.test(v.name))||l[0]};
+function speak(t){const v=pick();if(!v)return false;ss.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.pitch=.6;u.rate=.9;ss.speak(u);return true}
+window.lxHello=g=>{if(!$("vo").checked)return;const n=(S.ms||[]).filter(m=>!m.d).length;if(!speak("おかえりなさい、ハンター。システムの準備が整いました。任務が"+n+"件、待っています。"))say(g)};
+window.lxVoiceBox=d=>{const s=document.createElement("section"),h=document.createElement("h3"),p=document.createElement("p");h.textContent="VOIX D’ACCUEIL";s.append(h,p);const l=ja();
+ p.textContent=l.length?"Essaie chaque voix et garde la voix d’homme.":"Aucune voix japonaise sur cet appareil : installe-la dans les réglages de synthèse vocale d’Android.";
+ l.forEach((v,i)=>{const b=document.createElement("button");b.textContent="Voix "+(i+1);b.onclick=()=>{localStorage.setItem("louis_jpv",v.name);speak("おかえりなさい、ハンター。")};s.append(b)});d.append(s)}})();
 </script>
 </body>
 </html>
