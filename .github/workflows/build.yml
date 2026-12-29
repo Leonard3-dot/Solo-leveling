@@ -20,6 +20,9 @@ jobs:
           npm i @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7
           node -e 'const u=process.env.APP_URL,c={appId:"com.leonard.louis",appName:"Louis Core",webDir:"www",android:{adjustMarginsForEdgeToEdge:"auto"}};if(u)c.server={url:u};require("fs").writeFileSync("capacitor.config.json",JSON.stringify(c))'
           npx cap add android
+          npm i -D @capacitor/assets@3
+          mkdir -p assets && cp ../icon.png assets/logo.png
+          npx capacitor-assets generate --android --iconBackgroundColor '#000000' --splashBackgroundColor '#000000'
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA"/><uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>\n    <application#' $M
           sed -i "s/versionCode 1/versionCode $GITHUB_RUN_NUMBER/" android/app/build.gradle
@@ -36,7 +39,7 @@ jobs:
         with: { node-version: 22 }
       - shell: bash
         run: |
-          mkdir desk && cp index.html desk/ && cd desk
+          mkdir desk && cp index.html icon.png desk/ && cd desk
           cat > main.js <<'JS'
           const {app,BrowserWindow}=require("electron");
           const url=require("./url.json");
@@ -44,7 +47,7 @@ jobs:
             url?w.loadURL(url):w.loadFile("index.html")});
           app.on("window-all-closed",()=>app.quit());
           JS
-          node -e 'const f=require("fs");f.writeFileSync("url.json",JSON.stringify(process.env.APP_URL));f.writeFileSync("package.json",JSON.stringify({name:"louis-core",version:"1.0.0",main:"main.js",build:{appId:"com.leonard.louis",productName:"Louis Core",win:{target:"portable"},files:["index.html","main.js","url.json"]}}))'
+          node -e 'const f=require("fs");f.writeFileSync("url.json",JSON.stringify(process.env.APP_URL));f.writeFileSync("package.json",JSON.stringify({name:"louis-core",version:"1.0.0",main:"main.js",build:{appId:"com.leonard.louis",productName:"Louis Core",win:{target:"portable",icon:"icon.png"},files:["index.html","main.js","url.json"]}}))'
           npm i -D electron@37 electron-builder@26
           npx electron-builder --win --publish never
       - uses: actions/upload-artifact@v4
