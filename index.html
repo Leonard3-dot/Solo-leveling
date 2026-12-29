@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <style>
 /* LOUIS // CORE v2 — Styles consolidés (25 blocs fusionnés + polish UI/UX) */
@@ -2261,7 +2261,7 @@ function board(){if($("qb2"))return;snd("open");snd("sys");say("quête quotidien
  tb.onchange=e=>{const i=e.target.dataset.i;if(i===undefined)return;const m=S.ms[i];m.h=e.target.value;S.tm[m.t]=m.h;sv();draw()};
  tb.onclick=e=>{const x=e.target.closest("[data-x]");if(!x)return;const m=S.ms[x.dataset.x];S.ms.splice(x.dataset.x,1);S.ext=S.ext.filter(t=>t!==m.t);delete S.tm[m.t];sv();draw();rf()};
  d.querySelector("#ba").onclick=()=>{const v=d.querySelector("#bn").value.trim(),h=d.querySelector("#bh").value;if(!v)return;const p=ptime(v);addTask(p.t,h||p.h);d.querySelector("#bn").value="";d.querySelector("#bh").value="";rf()};
- d.querySelector("#bo").onclick=()=>{d.remove();if(!acc){S.qa=T();sv();draw();fx("quest","[ QUÊTE ACCEPTÉE ]");say("Quête acceptée. Bonne chance, Leonard.")}}}
+ d.querySelector("#bo").onclick=()=>{d.remove();if(!acc){S.qa=T();sv();draw();fx("quest","[ QUÊTE ACCEPTÉE ]");say("Quête acceptée. Bonne chance, "+ME.name+".")}}}
 $("qbtn").onclick=board;
 async function loadMP(){const tb=async(B,f,mdl)=>{const V=await import(B+f),F=await V.FilesetResolver.forVisionTasks(B+"/wasm");let m;try{m=await mkLm(V,F,"GPU",mdl)}catch(e){m=await mkLm(V,F,"CPU",mdl)}return m};
  if(NAT){try{return await tb("./mp","/vision_bundle.js","./mp/hand_landmarker.task")}catch(e){}}
@@ -2480,7 +2480,7 @@ window.onboard=()=>{if(!ME||$("ob"))return;OB["Autre"]=OB["Autre"]||[["Ma tâche
   else if(k.l){if(!$("vo").checked)toast("Active la voix 🔊 dans l’onglet Louis");say("Je suis Louis, ton assistant, "+ME.name+".")}
   else if(k.n==="1"){if(s===0){if(!G.length)return err("Choisis au moins un objectif.");if(!P.length)G.forEach(g=>{const f=OB[g][0];if(P.length<8&&!P.some(x=>x.t===f[0]))P.push({t:f[0],a:f[1],x:f[2],h:""})})}else if(s===1&&!P.length)return err("Choisis au moins une tâche.");else if(s===2&&!K.length)return err("Choisis au moins une compétence.");s++;R()}
   else if(k.n==="-1"){s--;R()}
-  else if(k.n==="go"){S.dm=P.map(p=>[p.t,p.a,p.x,p.h||""]);S.tm=S.tm||{};P.forEach(p=>{if(p.h)S.tm[p.t]=p.h});S.mygo=G;S.myk=K;if(window.__prx){S.myp=window.__prx.p;S.eng=window.__prx.eng;window.__prx=null}S.ext=[];S.ms=[];S.ob=Date.now();setTimeout(()=>window.lxSetup&&!S.parc?.on&&lxSetup(),900);S.sk=S.sk||[];applyDM();while(S.sk.length<SK.length)S.sk.push(0);sv();try{sessionStorage.removeItem("louis_obq")}catch(x){}d.remove();draw();snd("lv");burst(innerWidth/2,innerHeight/2);toast("⚡ Ton système est prêt")}};
+  else if(k.n==="go"){S.dm=P.map(p=>[p.t,p.a,p.x,p.h||""]);S.tm=S.tm||{};P.forEach(p=>{if(p.h)S.tm[p.t]=p.h});S.mygo=G;S.myk=K;if(window.__prx){S.myp=window.__prx.p;S.eng=window.__prx.eng;window.__prx=null}S.ext=[];S.ms=[];S.ob=Date.now();setTimeout(()=>window.lxDone&&lxDone(),900);S.sk=S.sk||[];applyDM();while(S.sk.length<SK.length)S.sk.push(0);sv();try{sessionStorage.removeItem("louis_obq")}catch(x){}d.remove();draw();snd("lv");burst(innerWidth/2,innerHeight/2);toast("⚡ Ton système est prêt")}};
  R()};
 /* Accès temporaires */
 const DUR=[[0,"∞ Illimité"],[12e4,"2 min (test)"],[36e5,"1 heure"],[864e5,"24 heures"],[6048e5,"7 jours"],[2592e6,"30 jours"]];let WARN=0;
@@ -3184,7 +3184,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("nav button[data-
  if(t===5&&isP()){e.preventDefault();e.stopImmediatePropagation();return route()}
  try{history.replaceState(null,"",location.pathname+"#/"+slug(ME.name)+"/"+TN[t])}catch(x){}},true);
 /* 4. Boutons Retour / Quitter */
-function logout(){try{sessionStorage.removeItem("louis_ses")}catch(e){}try{gStop()}catch(e){}ME=null;try{history.replaceState(null,"",location.pathname)}catch(e){}lg()}
+function logout(){try{sessionStorage.removeItem("louis_ses")}catch(e){}try{gStop()}catch(e){}ME=null;try{history.replaceState(null,"",location.pathname)}catch(e){}lg()};window.lxLogout=logout;
 function btns(){const add=(host,id)=>{if(!host||$(id))return;const d=document.createElement("div");d.className="p";d.id=id;d.innerHTML='<h2>SESSION</h2><div class="row"><button class="bt" data-bk="1" style="margin:0">← Retour à l’accueil</button><button class="bt" data-lo="1" style="margin:0">Quitter</button></div>';host.appendChild(d);
   d.onclick=e=>{if(e.target.closest("[data-bk]")){const b=document.querySelector('nav [data-t="0"]');b&&b.click()}else if(e.target.closest("[data-lo]")){if(confirm("Te déconnecter ?"))logout()}}};
  add(isP()?$("s6"):$("s5"),"sesp")}
@@ -5745,14 +5745,26 @@ for(const[i,l]of `0|1|15|Écris une requête SELECT avec ORDER BY sur une table 
 1|3|30|Ajoute des journaux d'exécution à ton script|le code
 2|3|45|Rédige un projet montrable : pipeline CSV vers base|schéma et explication
 3|3|30|Ajoute un .gitignore et retire les secrets d'un exemple|les fichiers`.split("\n").entries()){const[c,n,m,a,r]=l.split("|");M.push({id:"de"+i,c:+c,n:+n,m:+m,a,r})}
-const KS={ds:["Python","Statistiques","Machine learning","Exploration"],de:["SQL","Python","Pipelines","Git"],da:K,fi:["Budget","Comptabilité","Analyse financière","Marchés"],mk:["Contenu","Réseaux sociaux","SEO","Mesure"]},NM={da:"Data Analyst",ds:"Data Scientist",de:"Data Engineer",fi:"Finance (éducatif)",mk:"Marketing digital"},pid=()=>S.parc?.id||"da";
+for(const[i,l]of `5|1|15|Écris un code Python qui totalise une colonne de 5 prix|le code
+5|2|30|Charge un CSV avec pandas, supprime les doublons et compte les vides|code et résultat
+5|3|45|Automatise un rapport : lire un CSV, grouper, exporter|le script
+6|1|10|Choisis 3 indicateurs pour une boutique et explique chacun|3 indicateurs
+6|2|20|Transforme « les ventes baissent » en 3 questions vérifiables|3 questions
+6|3|30|Calcule conversion et panier moyen sur des chiffres inventés, puis recommande une action|calculs et action
+7|1|10|Résume un graphique en 3 phrases pour un non-spécialiste|3 phrases
+7|2|20|Rédige un message à un responsable : constat, cause, action|le message
+7|3|30|Prépare une présentation de 3 diapositives de ton analyse|le plan
+8|1|15|Dans Power BI ou un tableur, crée un total et un filtre par ville|total filtré
+8|2|30|Construis une page de tableau de bord avec 2 visuels|2 visuels décrits
+8|3|45|Modélise ventes et clients, puis écris une mesure|modèle et mesure`.split("\n").entries()){const[c,n,m,a,r]=l.split("|");M.push({id:"dax"+i,c:+c,n:+n,m:+m,a,r})}
+const KS={ds:["Python","Statistiques","Machine learning","Exploration"],de:["SQL","Python","Pipelines","Git"],da:[...K,"","Python","Métier et KPI","Communication","Power BI"],fi:["Budget","Comptabilité","Analyse financière","Marchés"],mk:["Contenu","Réseaux sociaux","SEO","Mesure"]},NM={da:"Data Analyst",ds:"Data Scientist",de:"Data Engineer",fi:"Finance (éducatif)",mk:"Marketing digital"},pid=()=>S.parc?.id||"da";
 const xp=m=>m<=10?20:m<=25?35:m<=45?50:60;
 const today=()=>window.lxDay??Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const lv=(p,c)=>Math.max(1,Math.min(3,p.niv+(p.adj[c]||0)));
 function pick(p,slot,used,left){
  const d=today(),cnt=c=>p.log.filter(x=>x.c===c&&x.id.startsWith(pid())).length;
  return M.filter(m=>(slot===2)===(m.c===4)&&(m.c===4||m.id.startsWith(pid()))&&!used.includes(m.id)&&m.m<=left&&!(d-p.seen[m.id]<7))
-  .sort((a,b)=>(a.c===4?0:Math.abs(a.n-lv(p,a.c))-Math.abs(b.n-lv(p,b.c))||(slot===1?cnt(a.c)-cnt(b.c):0))||(p.seen[a.id]||0)-(p.seen[b.id]||0))[0];
+  .sort((a,b)=>(a.c===4?0:Math.abs(a.n-lv(p,a.c))-Math.abs(b.n-lv(p,b.c))||(cnt(a.c)+2*used.some(i=>M.find(q=>q.id===i).c===a.c))-(cnt(b.c)+2*used.some(i=>M.find(q=>q.id===i).c===b.c)))||(p.seen[a.id]||0)-(p.seen[b.id]||0))[0];
 }
 function day(){const p=S.parc,d=today();
  if(p.day.d!==d){const ids=[];let left=p.tm;
@@ -5764,7 +5776,8 @@ function btn(t,f){const b=document.createElement("button");b.textContent=t;b.sty
 function el(t,x){const e=document.createElement(t);e.textContent=x;return e}
 function panel(title){document.getElementById("lxp")?.remove();const d=el("div","");d.id="lxp";d.className="ob";d.style.cssText="position:fixed;inset:0;z-index:9999;background:#0a1426;overflow:auto;padding:24px 16px";d.appendChild(el("h2",title));document.body.appendChild(d);return d}
 function setup(){const d=panel("Mon parcours"),c={id:pid(),niv:S.parc?.niv||1,tm:S.parc?.tm||30};
- const row=(label,key,opts)=>{d.appendChild(el("p",label));const bs=opts.map(([t,v])=>{const b=btn(t,()=>{c[key]=v;paint()});b.v=v;d.appendChild(b);return b});const paint=()=>bs.forEach(b=>b.style.background=b.v===c[key]?"#1d4f86":"#10233f");paint()};
+ d.appendChild(el("p","Choisis un métier, ton niveau et ton temps : l’application te proposera chaque jour jusqu’à 3 missions. Touche Enregistrer en bas."));
+ const row=(label,key,opts)=>{d.appendChild(el("p",label));const g=d.appendChild(el("div",""));g.className="lxg";const bs=opts.map(([t,v])=>{const b=btn(t,()=>{c[key]=v;paint()});b.v=v;b.t=t;g.appendChild(b);return b});const paint=()=>bs.forEach(b=>{const y=b.v===c[key];b.classList.toggle("on",y);b.textContent=(y?"✓ ":"")+b.t});paint()};
  row("Métier visé","id",Object.entries(NM).map(([v,t])=>[t,v]));
  row("Ton niveau","niv",[["Débutant",1],["Intermédiaire",2],["Avancé",3]]);
  row("Minutes par jour","tm",[15,30,45,60].map(v=>[v+" min",v]));
@@ -5774,20 +5787,20 @@ function setup(){const d=panel("Mon parcours"),c={id:pid(),niv:S.parc?.niv||1,tm
 function proof(m){const d=panel(m.a);d.appendChild(el("p","Preuve demandée : "+m.r));const t=document.createElement("textarea");t.style.cssText="width:100%;min-height:140px";const err=el("p","");
  const ph=document.createElement("input");ph.type="file";ph.accept="image/*";ph.style.cssText="min-height:44px;width:100%";
  d.append(el("p","Écris ta preuve, ou ajoute une photo :"),t,ph,el("p","La photo reste sur ton téléphone et n’est pas enregistrée."),err,btn("Valider",()=>{const v=t.value.trim();if(v.length<10&&!ph.files.length)return err.textContent="Écris au moins 10 caractères ou ajoute une photo.";const p=S.parc;if(p.day.ok.includes(m.id))return d.remove();
-  p.day.ok.push(m.id);p.log.push({id:m.id,c:m.c,d:today(),t:v.slice(0,300),photo:ph.files.length?1:0});p.log=p.log.slice(-60);gain(xp(m.m),m.c===4?"dis":"int");sv();d.remove();sig="";window.lxPar()}),btn("Fermer",()=>d.remove()));}
+  p.day.ok.push(m.id);p.log.push({id:m.id,c:m.c,d:today(),t:v.slice(0,300),photo:ph.files.length?1:0});p.log=p.log.slice(-60);if(m.c!==4&&p.log.filter(x=>x.c===m.c&&x.id.startsWith(pid())).length%4===0)p.adj[m.c]=Math.min(3-p.niv,(p.adj[m.c]||0)+1);gain(xp(m.m),m.c===4?"dis":"int");sv();d.remove();sig="";window.lxPar()}),btn("Fermer",()=>d.remove()));}
 function change(m,delta){const p=S.parc,x=p.day,i=x.ids.indexOf(m.id);p.adj[m.c]=Math.max(1-p.niv,Math.min(3-p.niv,(p.adj[m.c]||0)+delta));
  const left=p.tm-x.ids.reduce((s,id)=>id===m.id?s:s+M.find(q=>q.id===id).m,0),n=pick(p,i===2?2:i,x.ids,left);
  if(n){x.ids[i]=n.id;p.seen[n.id]=today()}sv();sig="";window.lxPar()}
 window.lxSetup=setup;
 window.lxPar=()=>{const list=document.getElementById("slhSugList");if(!list||!ME)return false;
- if(!S.parc?.on){if(!document.getElementById("lxgo")){const b=btn("Choisir mon parcours",setup);b.id="lxgo";list.before(b)}return false}
+ if(!S.parc?.on)return false;
  document.getElementById("lxgo")?.remove();
  const x=day(),tired=(S.fa||0)>=70,s=JSON.stringify([ME.id,x,tired]);if(s===sig&&list.dataset.p)return true;sig=s;list.dataset.p=1;list.textContent="";
  x.ids.forEach(id=>{const m=M.find(q=>q.id===id),ok=x.ok.includes(id),c=el("div","");c.className="lxm";c.style.cssText="border:1px solid #24466f;border-radius:10px;padding:10px;margin-bottom:8px";
   c.append(el("b",m.a),el("p",`${m.c===4?"Habitude":KS[pid()][m.c]+" · niveau "+m.n} · ${m.m} min · +${xp(m.m)} XP`),el("p","Résultat : "+m.r+(tired?". Fatigue élevée : fais-en la moitié.":"")));
   if(ok)c.append(el("p","Validée"));else{c.append(btn("Faire et valider",()=>proof(m)));if(m.c!==4)c.append(btn("Trop facile",()=>change(m,1)),btn("Trop difficile",()=>change(m,-1)))}
   list.append(c)});
- const w=S.parc.log.filter(l=>today()-l.d<7),low=KS[pid()].map((k,i)=>[k,w.filter(l=>l.c===i&&l.id.startsWith(pid())).length]).sort((a,b)=>a[1]-b[1])[0][0];
+ const w=S.parc.log.filter(l=>today()-l.d<7),low=KS[pid()].map((k,i)=>[k,w.filter(l=>l.c===i&&l.id.startsWith(pid())).length]).filter(x=>x[0]).sort((a,b)=>a[1]-b[1])[0][0];
  list.append(el("p",`7 derniers jours : ${w.length} mission(s). À travailler : ${low}.`),btn("Régler mon parcours",setup));return true};
 })();
 </script>
@@ -5816,7 +5829,9 @@ function open(){document.getElementById("lxsys")?.remove();const d=el("div","");
   if(!S.exam[id]&&n>=8)write(s,"Rendre l’examen",100,v=>{S.exam[id]=day;S.examTxt=v.slice(0,600);gain(100,"pro");sv()})}
  if(S.debt>0){const r=Math.min(50,S.debt),s=box(d,"RATTRAPAGE",S.debtDay===day?"Déjà fait aujourd’hui. Reviens demain.":"Fais une petite tâche en retard et décris-la pour récupérer "+r+" XP.");
   if(S.debtDay!==day)write(s,"Valider le rattrapage",40,()=>{S.debtDay=day;S.debt-=r;gain(r);sv()})}
-  box(d,"HISTORIQUE XP",...((S.hist||[]).length?S.hist.map(h=>(h.n>0?"+":"")+h.n+" XP · "+new Date(h.t).toLocaleDateString("fr-FR")+" · "+h.w):["Aucun gain enregistré pour le moment."]));
+  window.lxVoiceBox&&lxVoiceBox(d);
+ window.lxGuide&&lxGuide(d);
+ box(d,"HISTORIQUE XP",...((S.hist||[]).length?S.hist.map(h=>(h.n>0?"+":"")+h.n+" XP · "+new Date(h.t).toLocaleDateString("fr-FR")+" · "+h.w):["Aucun gain enregistré pour le moment."]));
  const c=el("button","Fermer");c.onclick=()=>d.remove();d.append(c);document.body.append(d)}
 const add=()=>{const l=document.getElementById("slhSugList");if(l&&!document.getElementById("lxopen")){const b=el("button","Ouvrir le Système");b.id="lxopen";b.onclick=open;l.parentElement.prepend(b)}};add();setInterval(add,3000)})();
 </script>
@@ -5830,6 +5845,97 @@ window.lxHelloTTS=g=>{const n=(S.ms||[]).filter(m=>!m.d).length;if(!speak("お�
 window.lxVoiceBox=d=>{const s=document.createElement("section"),h=document.createElement("h3"),p=document.createElement("p");h.textContent="VOIX D’ACCUEIL";s.append(h,p);const l=ja();
  p.textContent=l.length?"Essaie chaque voix et garde la voix d’homme.":"Aucune voix japonaise sur cet appareil : installe-la dans les réglages de synthèse vocale d’Android.";
  l.forEach((v,i)=>{const b=document.createElement("button");b.textContent="Voix "+(i+1);b.onclick=()=>{localStorage.setItem("louis_jpv",v.name);speak("おかえりなさい、ハンター。")};s.append(b)});d.append(s)}})();
+</script>
+<script>
+(()=>{const on=()=>localStorage.getItem("louis_fr")==="1",ss=window.speechSynthesis;
+if(ss){const sp=ss.speak.bind(ss);ss.speak=u=>{if(on()||/^ja/i.test(u.lang||""))return sp(u);setTimeout(()=>{u.onstart&&u.onstart();u.onend&&u.onend()},50)}}
+const P=HTMLMediaElement.prototype,play=P.play;let cur=null;
+P.play=function(){const src=this.src||"";
+ if(/\/voix\//.test(src)&&!on()){setTimeout(()=>this.onended&&this.onended(),50);return Promise.resolve()}
+ if(this.tagName==="AUDIO"&&src.startsWith("data:audio/mpeg")){if(cur&&cur!==this)cur.pause();cur=this;this.defaultPlaybackRate=this.playbackRate=.9;this.preservesPitch=true}
+ return play.call(this)};
+const h=window.lxHello;if(h)window.lxHello=g=>setTimeout(()=>h(g),900);
+window.lxVoiceBox=d=>{const s=document.createElement("section"),t=document.createElement("h3"),b=document.createElement("button");t.textContent="VOIX FRANÇAISE";const label=()=>b.textContent=on()?"Activée (toucher pour couper)":"Coupée (toucher pour activer)";label();
+ b.onclick=()=>{localStorage.setItem("louis_fr",on()?"0":"1");if(!on())ss&&ss.cancel();label()};s.append(t,b);d.append(s)}})();
+</script>
+<style>
+#lxp{padding-top:calc(48px + env(safe-area-inset-top,0px))!important}
+#lxp .lxg{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lxp .lxg button{margin:0!important}
+label:has(>input[type=checkbox]){display:flex!important;align-items:center;gap:12px;width:100%;flex:1 1 100%!important;min-height:44px}
+select:not(:has(option)){display:none!important}
+body:has(.s.a #vo) #z9f#z9f{display:none}
+#lxp{background:#0a1426!important;opacity:1!important;animation:none!important}
+#lxp button.on{background:#38bdf8!important;color:#06121f!important;font-size:inherit!important;font-weight:800;opacity:1!important}
+#lxquit{width:100%;margin:16px 0;background:#10233f;color:#e8f1ff;border:1px solid #38bdf8;border-radius:12px}
+</style>
+<script>
+(()=>{const add=()=>{const l=document.getElementById("slhSugList"),h=l&&l.closest(".s");if(!h||document.getElementById("lxquit"))return;const b=document.createElement("button");b.id="lxquit";const T="Quitter (se déconnecter)";b.textContent=T;let t=0;
+b.onclick=()=>{if(Date.now()-t<4000){b.textContent=T;t=0;return window.lxLogout()}t=Date.now();b.textContent="Touche encore pour confirmer";setTimeout(()=>b.textContent=T,4000)};h.appendChild(b)};add();setInterval(add,3000)})();
+</script>
+<style>#lxmis{width:100%;margin:0 0 10px;background:#38bdf8;color:#06121f;border:0;border-radius:12px;font-weight:800;min-height:48px}
+.z9qi .z9qh{padding-right:56px!important}button[aria-label="Lire la quête à voix haute"]{width:44px!important;min-width:44px!important;padding:0!important}</style>
+<script>
+(()=>{const add=()=>{const l=document.getElementById("slhSugList"),h=l&&l.closest(".s");if(!h)return;let b=document.getElementById("lxmis");if(!b){b=document.createElement("button");b.id="lxmis";b.onclick=e=>{e.stopPropagation();const q=document.getElementById("qbtn");q&&q.click()};h.prepend(b)}
+const m=(typeof S==="object"&&S&&S.ms)||[],t="Missions : "+m.filter(x=>x.d).length+" / "+m.length;if(b.textContent!==t)b.textContent=t};add();setInterval(add,2000)})();
+</script>
+<style>
+#ob .ch,#obp .ch{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+#ob .ch button,#obp .ch button,#obp [data-p]{min-height:56px!important;border-radius:14px!important;margin:0!important}
+#ob .ch button.on,#obp button.on{background:#38bdf8!important;color:#06121f!important;border-color:#38bdf8!important;font-weight:800}
+#ob .ch button.on::before,#obp button.on::before{content:"✓ "}
+#ob button.bt,#obp button.bt{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2;min-height:52px!important;border-radius:14px!important}
+body:has(#ob,#obp,#lxdone,#lxp) #lgq{display:none!important}
+#lxdone{position:fixed;inset:0;z-index:9999;background:#0a1426;overflow:auto;padding:calc(56px + env(safe-area-inset-top,0px)) 20px 24px;text-align:center}
+#lxdone img{width:96px;height:96px;border-radius:22px}#lxdone p{margin:14px 0}
+#lxdone button{width:100%;min-height:52px;margin-top:10px;border-radius:14px;border:1px solid #38bdf8;background:#10233f;color:#e8f1ff}#lxdone button.go{background:#38bdf8;color:#06121f;font-weight:800}
+</style>
+<script>
+window.lxDone=()=>{if(document.getElementById("lxdone"))return;const d=document.createElement("div");d.id="lxdone";const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;d.append(e);return e};
+const i=el("img","");i.src="icon-192.png";i.alt="";i.onerror=()=>i.remove();el("h2","Ton système est prêt, "+ME.name);const m=(S.ms||[]).find(x=>!x.d);
+el("p",m?"Ta première mission : "+m.t:"Ajoute ta première mission pour commencer.");el("p","Une petite victoire aujourd’hui vaut mieux qu’un grand plan demain.");
+const b=(t,c,f)=>{const x=el("button",t);x.className=c;x.onclick=()=>{d.remove();f&&f()}};
+b("Voir mes missions","go",()=>document.getElementById("qbtn")?.click());if(!S.parc?.on)b("Choisir un parcours métier","",()=>window.lxSetup());b("Aller à l’accueil","");document.body.append(d)};
+</script>
+<style>#lxmaj{position:fixed;left:10px;right:10px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:10000;background:#10233f;color:#e8f1ff;border:1px solid #38bdf8;border-radius:14px;padding:12px}#lxmaj button{min-height:44px;margin:8px 8px 0 0;padding:0 14px;border-radius:10px;border:1px solid #38bdf8;background:#38bdf8;color:#06121f}#lxmaj button+button{background:none;color:#e8f1ff}</style>
+<script>
+(()=>{const q=s=>document.querySelector(s);let armed=false;const arm=()=>{if(!armed){history.pushState({lx:1},"");armed=true}};
+document.addEventListener("click",arm,true);
+window.addEventListener("popstate",()=>{armed=false;
+ const o=q("#lxpr")||q("#lxp")||q("#lxsys")||q("#lxdone")||q(".wov");if(o){o.remove();return arm()}
+ const z=q(".z9qi");if(z){let e=z;while(e.parentElement!==document.body)e=e.parentElement;e.remove();return arm()}
+ const d=q("dialog[open]");if(d){d.close();return arm()}
+ if(q("#ob,#obp")){q("#ob [data-n=back],#obp [data-n=back]")?.click();return arm()}
+ const home=q('nav [data-t="0"]');if(home&&!q("#s0.a")){home.click();return arm()}
+ if(!ME)return;typeof toast==="function"&&toast("Fais encore retour pour quitter");setTimeout(arm,2000)});
+const VER="2026-12-29.2";
+async function check(){if(!navigator.onLine||!location.protocol.startsWith("http")||q("#lxmaj"))return;try{const j=await(await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();if(!(j.v>VER))return;
+ const b=document.createElement("div");b.id="lxmaj";const p=document.createElement("div");p.textContent="Une mise à jour est disponible."+(j.note?" "+j.note:"");
+ const a=document.createElement("button");a.textContent="Mettre à jour";a.onclick=async()=>{try{if(window.caches)for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload()};
+ const c=document.createElement("button");c.textContent="Plus tard";c.onclick=()=>b.remove();b.append(p,a,c);document.body.append(b)}catch(e){}}
+setTimeout(check,3000);document.addEventListener("visibilitychange",()=>document.hidden||check())})();
+</script>
+<style>#lxtop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}#lxtop button{width:100%;margin:0!important;min-height:52px;border-radius:12px}</style>
+<script>
+(()=>{const t=()=>{const m=document.getElementById("lxmis"),o=document.getElementById("lxopen");if(!m||!o)return;let b=document.getElementById("lxtop");if(!b){b=document.createElement("div");b.id="lxtop";m.parentElement.prepend(b)}if(m.parentElement!==b||o.parentElement!==b)b.append(m,o)};t();setInterval(t,1000)})();
+</script>
+<style>.lxf>h2:first-child{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px}.lxf>h2:first-child::after{content:"–"}.lxf.lxc>h2:first-child::after{content:"+"}.lxf.lxc>:not(h2:first-child){display:none!important}.lxf.lxc>h2:first-child{margin:0!important;border:0!important}</style>
+<script>
+(()=>{const fold=()=>["s1","s2","s3","s5"].forEach(id=>{[...document.querySelectorAll("#"+id+">.p")].filter(c=>c.firstElementChild?.tagName==="H2").forEach((c,i)=>{if(c.classList.contains("lxf"))return;c.classList.add("lxf");if(i)c.classList.add("lxc");c.firstElementChild.addEventListener("click",()=>c.classList.toggle("lxc"))})});fold();setInterval(fold,1500)})();
+</script>
+<style>#z9f#z9f{display:none!important}#lxsys details{border-top:1px solid #24466f;padding:6px 0}#lxsys summary{min-height:44px;display:flex;align-items:center;cursor:pointer}</style>
+<script>
+(()=>{const G=[["Commencer","Le bouton « Missions » en haut de l’accueil ouvre la quête du jour. Fais une tâche, puis coche-la."],
+["Preuves","Selon la mission, écris ce que tu as fait ou ajoute une photo. La photo n’est pas analysée dans les missions de parcours."],
+["XP et pénalités","Chaque mission validée donne des XP. Une journée manquée en coûte 50 : « Rattrapage », ci-dessus, permet d’en récupérer."],
+["Parcours métier","Choisis un métier, ton niveau et ton temps. L’accueil propose alors jusqu’à 3 missions par jour. « Trop facile » ou « Trop difficile » ajuste le niveau."],
+["Donjon","Choisis un sujet et une durée, puis entre. Reste dans l’application : la quitter trop longtemps fait échouer le donjon."],
+["Onglets","Touche le titre d’un bloc pour l’ouvrir ou le fermer."],
+["Voix","La voix japonaise est active. La voix française est coupée : tu peux l’activer dans ce Système."],
+["Retour et sortie","Le geste retour ferme la fenêtre ouverte, puis ramène à l’accueil. « Quitter », en bas de l’accueil, te déconnecte."]];
+window.lxGuide=d=>{const sec=(t)=>{const s=document.createElement("section"),h=document.createElement("h3");h.textContent=t;s.append(h);d.append(s);return s};
+const a=sec("PARCOURS MÉTIER"),b=document.createElement("button");b.textContent=S.parc?.on?"Modifier mon parcours":"Choisir mon parcours";b.onclick=()=>{d.remove();lxSetup()};a.append(b);
+const m=sec("MODE D’EMPLOI");for(const[t,x]of G){const e=document.createElement("details"),u=document.createElement("summary"),p=document.createElement("p");u.textContent=t;p.textContent=x;e.append(u,p);m.append(e)}};
+const fold=()=>document.querySelectorAll("#s4 details[open]:not([data-lx]),.s details[open]:not([data-lx])").forEach(e=>{if(/Nouvel objectif/.test(e.querySelector("summary")?.textContent||"")){e.dataset.lx=1;e.open=false}});setInterval(fold,700)})();
 </script>
 </body>
 </html>
